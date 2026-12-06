@@ -14,4 +14,4 @@ compatibility_date = "2025-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "travelux"
-database_id = "PASTE_AFTER_d1_create"
+database_id = "780466d9-693e-4cba-b4f6-ec21cd7de98f"

@@ -10,3 +10,7 @@ earth/*.blend*
 earth/*.tif
 varianty-A-B-C.png
 .claude/
+
+worker/.admin-key
+worker/.wrangler/
+worker/node_modules/
