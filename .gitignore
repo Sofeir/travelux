@@ -9,3 +9,4 @@ shots/
 earth/*.blend*
 earth/*.tif
 varianty-A-B-C.png
+.claude/
