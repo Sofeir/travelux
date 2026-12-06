@@ -23,7 +23,7 @@ async function session(req, env) {
 async function open(env, u) {
   const token = rnd(24);
   await env.DB.prepare('INSERT INTO sessions(token,user_id,created) VALUES(?,?,?)').bind(token, u.id, Date.now()).run();
-  await env.DB.prepare('UPDATE orders SET user_id=? WHERE user_id IS NULL AND contact=?').bind(u.id, norm(u.login)).run();
+  // shortcut: guest orders (no login) are not attached by contact, anyone could claim a stranger's @handle. Add a code check via Telegram/email first.
   return json({ token, user: pub(u) });
 }
 async function notify(env, o) {

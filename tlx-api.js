@@ -29,8 +29,7 @@
       if (pass.length < 6) throw new Error('Пароль: минимум 6 символов');
       if (u[k]) throw new Error('Этот логин уже занят');
       u[k] = { name: name.trim() || 'Путешественник', login: login.trim(), pass, via }; S('tlx_users', u);
-      const o = J('tlx_orders', '[]'); o.forEach(x => { if (!x.owner && x.contact === k) x.owner = k; });
-      S('tlx_orders', o.concat(seed(k))); ls.setItem('tlx_sess', k); return u[k];
+      S('tlx_orders', J('tlx_orders', '[]').concat(seed(k))); ls.setItem('tlx_sess', k); return u[k];
     },
     async login({ login, pass }) {
       const u = J('tlx_users', '{}')[norm(login)];
@@ -41,7 +40,7 @@
     async orders() { const k = sess(); return J('tlx_orders', '[]').filter(x => x.owner === k).sort((a, b) => b.created - a.created); },
     async createOrder(o) {
       const all = J('tlx_orders', '[]'), n = Date.now(), k = sess(), contact = norm(o.contact);
-      const x = { id: 'TX-' + (1000 + all.length + 1), owner: k || (J('tlx_users', '{}')[contact] ? contact : null), contact, stops: o.stops, from: o.from, to: o.to, plan: o.plan, price: PRICE[o.plan] || 0, status: 'new', history: [{ s: 'new', t: n }], created: n };
+      const x = { id: 'TX-' + (1000 + all.length + 1), owner: k || null, contact, stops: o.stops, from: o.from, to: o.to, plan: o.plan, price: PRICE[o.plan] || 0, status: 'new', history: [{ s: 'new', t: n }], created: n };
       all.push(x); S('tlx_orders', all); return x;
     },
     async logout() { ls.removeItem('tlx_sess'); }
