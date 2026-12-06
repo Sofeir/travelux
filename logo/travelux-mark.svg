@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" fill="none">
+  <title>Travelux</title>
+  <defs>
+    <linearGradient id="tr-letters" x1="150" y1="50" x2="430" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8FF5CF"/>
+      <stop offset="0.45" stop-color="#06D6A0"/>
+      <stop offset="1" stop-color="#0A6B52"/>
+    </linearGradient>
+    <linearGradient id="tr-swoosh" x1="80" y1="300" x2="566" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B8F6C"/>
+      <stop offset="0.55" stop-color="#3FE3B4"/>
+      <stop offset="1" stop-color="#E6FBF6"/>
+    </linearGradient>
+    <mask id="tr-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="480">
+      <rect width="600" height="480" fill="#fff"/>
+      <path d="M62 300C150 192 322 90 570 48C366 104 222 192 150 306L112 284Z" fill="#000" stroke="#000" stroke-width="20" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g id="letters" mask="url(#tr-gap)">
+    <path id="T" d="M119.9 96L150 50L316 50L307.9 96L253.9 96L221.4 280L167.4 280L199.9 96Z" fill="url(#tr-letters)"/>
+    <path id="R" fill-rule="evenodd" d="M314 50L438 50C475.6 50 500.6 80.5 494 118C489.3 144.7 469.4 169 443.1 180L477.4 280L413.4 280L382 186L344 186L327.4 280L273.4 280ZM359.9 96L352.1 140L418.1 140C430.3 140 441.9 130.2 444 118C446.2 105.8 438 96 425.9 96Z" fill="url(#tr-letters)"/>
+  </g>
+  <path id="swoosh" d="M62 300C150 192 322 90 570 48C366 104 222 192 150 306L112 284Z" fill="url(#tr-swoosh)"/>
+</svg>

@@ -1,0 +1,22 @@
+{
+ "travelux": {
+  "faces": 5446,
+  "glb_kb": 636,
+  "length": 37.6
+ },
+ "lime": {
+  "faces": 5446,
+  "glb_kb": 652,
+  "length": 40.5
+ },
+ "sky": {
+  "faces": 5446,
+  "glb_kb": 672,
+  "length": 34.5
+ },
+ "navy": {
+  "faces": 5446,
+  "glb_kb": 629,
+  "length": 38.8
+ }
+}

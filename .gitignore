@@ -1,0 +1,11 @@
+# old versions, scratch, heavy sources
+hero-v1[0-9].html
+hero-v2[0-9]*.html
+hero-v2.v*.html
+hero-v2.backup.html
+earth-scene-v*.js
+earth-scene.v*.js
+shots/
+earth/*.blend*
+earth/*.tif
+varianty-A-B-C.png

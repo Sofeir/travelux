@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planes check</title>
+<style>html,body{margin:0;height:100%;background:#03130F}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const r = new THREE.WebGLRenderer({antialias:true}); r.setPixelRatio(Math.min(devicePixelRatio,2));
+r.setSize(innerWidth,innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+document.body.appendChild(r.domElement);
+const s = new THREE.Scene();
+s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(30,60,40); s.add(sun);
+const c = new THREE.PerspectiveCamera(30, innerWidth/innerHeight, 1, 2000); c.position.set(70,110,150); c.lookAt(0,0,0);
+const L = new GLTFLoader(); const names = ['travelux','lime','sky','navy'];
+names.forEach((n,i)=>L.load(`plane-${n}.glb`, g=>{ const o=g.scene; o.position.set(-20+ (i%2)*2, 0, -54+i*36); o.rotation.y = -Math.PI/2; s.add(o); window.loaded=(window.loaded||0)+1; }));
+(function loop(){ r.render(s,c); requestAnimationFrame(loop); })();
+</script></body></html>
