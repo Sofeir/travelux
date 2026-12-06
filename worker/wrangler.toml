@@ -1,0 +1,17 @@
+# Deploy (free Cloudflare account, no domain needed), run inside worker/:
+#   npx wrangler login
+#   npx wrangler d1 create travelux            -> copy database_id below
+#   npx wrangler d1 execute travelux --remote --file=schema.sql
+#   npx wrangler secret put ADMIN_KEY          (long random string, for status changes)
+#   npx wrangler secret put TG_TOKEN           (optional: Telegram bot token from @BotFather)
+#   npx wrangler secret put TG_CHAT            (optional: your chat id)
+#   npx wrangler secret put RESEND_KEY         (optional: email via resend.com) + MAIL_TO
+#   npx wrangler deploy                        -> prints https://travelux-api.<you>.workers.dev, put it in ../config.js
+name = "travelux-api"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "travelux"
+database_id = "PASTE_AFTER_d1_create"
