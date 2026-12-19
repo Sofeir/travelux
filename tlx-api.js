@@ -40,7 +40,7 @@
     async orders() { const k = sess(); return J('tlx_orders', '[]').filter(x => x.owner === k).sort((a, b) => b.created - a.created); },
     async createOrder(o) {
       const all = J('tlx_orders', '[]'), n = Date.now(), k = sess(), contact = norm(o.contact);
-      const x = { id: 'TX-' + (1000 + all.length + 1), owner: k || null, contact, stops: o.stops, from: o.from, to: o.to, plan: o.plan, price: PRICE[o.plan] || 0, status: 'new', history: [{ s: 'new', t: n }], created: n };
+      const x = { id: 'TX-' + (1000 + all.length + 1), owner: k || null, contact, stops: o.stops, from: o.from, to: o.to, plan: o.plan, price: PRICE[o.plan] || 0, status: 'new', history: [{ s: 'new', t: n }], created: n, citizenship: o.citizenship, depart: o.depart, travelers: o.travelers, wishes: o.wishes || '' };
       all.push(x); S('tlx_orders', all); return x;
     },
     async logout() { ls.removeItem('tlx_sess'); }

@@ -295,6 +295,7 @@ body:not(.ready) .nav{opacity:0;pointer-events:none}
 .plan ul{list-style:none;flex:1;display:grid;align-content:start;gap:13px;margin:28px 0 34px;padding-top:26px;border-top:1px solid rgba(230,251,246,.1)}
 .best ul{border-top-color:rgba(3,32,25,.12)}
 .plan li{position:relative;padding-left:22px;font-size:15px;line-height:1.45;color:#CFE7DE}
+.plan li.hl{color:var(--acc)}
 .plan li::before{content:"";position:absolute;left:1px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .best li{color:#163F35}
 .best li::before{background:#0E8F6C}
@@ -380,6 +381,8 @@ body:not(.ready) .nav{opacity:0;pointer-events:none}
 .of-plans input:focus-visible+span{outline:2px solid var(--acc);outline-offset:3px}
 .order-form{position:relative}
 .of-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+.of-row.of-3{grid-template-columns:1fr 1fr 1.3fr}
+.of-row .of-date{padding-block:12px}
 .of-f{display:grid;gap:8px;min-width:0;font-size:13px;font-weight:500;color:var(--mist)}
 .of-lab{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
 .of-lab em{font-style:normal;font-size:12px}
@@ -503,6 +506,8 @@ body:not(.ready) .nav{opacity:0;pointer-events:none}
   .order-form{gap:12px;padding:18px}
   .of-plans span{padding:9px 6px;font-size:14px}
   .of-row{grid-template-columns:1fr;gap:10px}
+  .of-row.of-3{grid-template-columns:1fr 1fr}
+  .of-3 .of-f:nth-child(3){grid-column:1/-1}
   .of-f{gap:6px}
   .of-row .of-t,.of-f>.of-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}  /* phone: placeholders name the fields, labels stay for screen readers */
   .of-lab .seg{flex:1}
@@ -803,26 +808,26 @@ html.lenis,html.lenis body{height:auto}
         <div class="plan-top r"><h3>Базовый</h3><span class="plan-tag">1–2 города</span></div>
         <div class="plan-price r">990<span>₽</span></div>
         <p class="plan-note r">за маршрут, оплата один раз</p>
-        <ul><li class="r">Маршрут по дням, карта, фото</li><li class="r">Бюджет на ваш уровень комфорта</li><li class="r">Районы, где жить</li><li class="r">Короткий список вещей</li></ul>
+        <ul><li class="r">План дня: утро, день, вечер</li><li class="r">Один проверенный отель на город</li><li class="r">Завтрак, обед и ужин: по месту на каждый</li><li class="r">Около двух фото на день</li><li class="r">10 фраз на местном языке</li><li class="r">Перепроверка за 7 дней до вылета: 500 ₽</li></ul>
         <a class="btn ol r" href="#order" data-plan="Базовый">Выбрать «Базовый»</a>
       </article>
       <article class="plan best">
         <div class="plan-top r"><h3>Стандарт</h3><span class="plan-tag">3–5 городов</span><span class="plan-tag hot">Советуем</span></div>
         <div class="plan-price r">2 490<span>₽</span></div>
         <p class="plan-note r">за маршрут, оплата один раз</p>
-        <ul><li class="r">Всё из «Базового»</li><li class="r">По три отеля на каждый город</li><li class="r">Визы, приложения, ловушки</li><li class="r">Страница и PDF</li></ul>
+        <ul><li class="r">План дня по времени</li><li class="r">Два отеля на город на выбор</li><li class="r">Запасной ужин, кофейни и уличная еда</li><li class="r">Фото каждого места</li><li class="r">20 фраз по ситуациям</li><li class="r">Одна правка по вашим пожеланиям</li></ul>
         <a class="btn r" href="#order" data-plan="Стандарт">Выбрать «Стандарт»</a>
       </article>
       <article class="plan">
         <div class="plan-top r"><h3>Премиум</h3><span class="plan-tag">6–8 городов</span></div>
         <div class="plan-price r">4 990<span>₽</span></div>
         <p class="plan-note r">за маршрут, оплата один раз</p>
-        <ul><li class="r">Всё из «Стандарта»</li><li class="r">Три уровня комфорта сразу</li><li class="r">Запасной план на плохую погоду</li><li class="r">Одна правка по вашим пожеланиям</li><li class="r">Обновление цен за месяц до поездки</li></ul>
+        <ul><li class="r">Всё из «Стандарта»</li><li class="r">Три отеля на город: от простого до лучшего</li><li class="r">Запасное место на каждую еду и гастро-место в каждом городе</li><li class="r">Две правки по вашим пожеланиям</li><li class="r hl">Перепроверка за 7 дней до вылета бесплатно</li></ul>
         <a class="btn ol r" href="#order" data-plan="Премиум">Выбрать «Премиум»</a>
       </article>
     </div>
     <div class="plan-dots" aria-label="Тарифы"><button type="button" class="on" aria-label="Базовый"></button><button type="button" aria-label="Стандарт"></button><button type="button" aria-label="Премиум"></button></div>
-    <p class="plans-foot r">Оплата вперёд, СБП или карта МИР. Не подошёл маршрут: вернём деньги в течение 7 дней.</p>
+    <p class="plans-foot r">Во всех тарифах: перелёты, визы и документы, смета, названия на местном языке, карточка для таксиста. Наши ошибки исправим бесплатно. Оплата вперёд, СБП или карта МИР. Не подошёл маршрут: вернём деньги в течение 7 дней.</p>
   </div>
  </div>
 </section>
@@ -833,19 +838,19 @@ html.lenis,html.lenis body{height:auto}
     <div class="faq-head">
       <p class="eyebrow r">Вопросы</p>
       <h2 id="faqT" class="r">Коротко о главном</h2>
-      <p class="r">Гарантия 7 дней. Нашли существенную ошибку в маршруте или расчёте: исправим или вернём деньги.</p>
+      <p class="r">Гарантия 7 дней: маршрут не подошёл, вернём деньги. Нашли нашу ошибку: исправим бесплатно.</p>
     </div>
     <div class="faq-list">
       <div class="qa open r"><h3><button type="button" aria-expanded="true" aria-controls="qa1">От чего зависит цена?<i aria-hidden="true"></i></button></h3>
         <div class="qa-a" id="qa1" role="region"><div><p>От числа городов в маршруте. Дней может быть сколько угодно: 1–2 города это «Базовый», 3–5 «Стандарт», 6–8 «Премиум».</p></div></div></div>
       <div class="qa r"><h3><button type="button" aria-expanded="false" aria-controls="qa2">Как быстро придёт маршрут?<i aria-hidden="true"></i></button></h3>
-        <div class="qa-a" id="qa2" role="region"><div><p>Обычно за несколько часов после оплаты. Ссылка и PDF приходят в Telegram или на почту, как вы выбрали. Копия сразу появляется в личном кабинете.</p></div></div></div>
+        <div class="qa-a" id="qa2" role="region"><div><p>До 3 часов после оплаты. Ссылка и PDF приходят в Telegram или на почту, как вы выбрали. Копия сразу появляется в личном кабинете.</p></div></div></div>
       <div class="qa r"><h3><button type="button" aria-expanded="false" aria-controls="qa6">Что такое личный кабинет?<i aria-hidden="true"></i></button></h3>
         <div class="qa-a" id="qa6" role="region"><div><p>Свой профиль на сайте. Там все ваши заявки и покупки, статус каждой заявки и готовые маршруты. Они хранятся без срока: откроете хоть через год, хоть через два.</p></div></div></div>
       <div class="qa r"><h3><button type="button" aria-expanded="false" aria-controls="qa3">Откуда берутся цены?<i aria-hidden="true"></i></button></h3>
-        <div class="qa-a" id="qa3" role="region"><div><p>Каждая сумма указана диапазоном. Рядом стоит ссылка на источник и дата, когда мы её проверили.</p></div></div></div>
+        <div class="qa-a" id="qa3" role="region"><div><p>Мы находим реальные билеты, отели и входные билеты на дату сборки маршрута. У каждой цены есть ссылка на источник и дата проверки. Суммы даны в местной валюте и в рублях по курсу на эту дату. Цены и курс меняются, поэтому перед покупкой сверьтесь по ссылке.</p></div></div></div>
       <div class="qa r"><h3><button type="button" aria-expanded="false" aria-controls="qa4">Вы бронируете отели и билеты?<i aria-hidden="true"></i></button></h3>
-        <div class="qa-a" id="qa4" role="region"><div><p>Нет, мы не турагентство и не продаём туры. Вы получаете план, список отелей и расчёт, а бронируете сами там, где удобно.</p></div></div></div>
+        <div class="qa-a" id="qa4" role="region"><div><p>Нет, мы не турагентство и не продаём туры. Вы получаете план, список отелей и расчёт, а бронируете сами по ссылкам на сервисы, которые работают для вашей страны.</p></div></div></div>
       <div class="qa r"><h3><button type="button" aria-expanded="false" aria-controls="qa5">Чем это лучше бесплатного чат-бота?<i aria-hidden="true"></i></button></h3>
         <div class="qa-a" id="qa5" role="region"><div><p>Не нужно придумывать запросы и перепроверять ответы. Вы получаете готовый формат с проверенными ценами и гарантией.</p></div></div></div>
     </div>
@@ -878,14 +883,23 @@ html.lenis,html.lenis body{height:auto}
           <input name="contact" aria-label="Контакт">
         </div>
       </div>
+      <div class="of-row of-3 r">
+        <label class="of-f"><span class="of-t">Гражданство</span><input name="citizenship" list="ctzList" autocomplete="country-name" placeholder="Гражданство"></label>
+        <label class="of-f"><span class="of-t">Вылет из</span><input name="depart" autocomplete="address-level2" placeholder="Город вылета"></label>
+        <label class="of-f"><span class="of-t">Кто едет</span><input name="travelers" placeholder="2 взрослых, ребёнок 7 лет"></label>
+        <datalist id="ctzList"><option value="Россия"><option value="Беларусь"><option value="Казахстан"><option value="Узбекистан"><option value="Кыргызстан"><option value="Армения"><option value="Азербайджан"><option value="Грузия"><option value="Таджикистан"><option value="Молдова"><option value="Украина"><option value="Германия"><option value="Израиль"></datalist>
+      </div>
       <div class="of-f r">
         <div class="of-lab"><span class="of-t" id="routeL">Маршрут по порядку</span><em id="routeN"></em></div>
         <div class="route-box" id="routeBox"><input id="routeIn" aria-labelledby="routeL" maxlength="40" autocomplete="off" enterkeyhint="done"></div>
         <div class="route-sug" id="routeSug"></div>
       </div>
-      <div class="of-f r">
-        <span class="of-t">Даты поездки</span>
-        <button type="button" class="of-date" id="dateBtn" aria-haspopup="dialog"><span>Выберите даты</span><i aria-hidden="true"></i></button>
+      <div class="of-row r">
+        <div class="of-f">
+          <span class="of-t">Даты поездки</span>
+          <button type="button" class="of-date" id="dateBtn" aria-haspopup="dialog"><span>Выберите даты</span><i aria-hidden="true"></i></button>
+        </div>
+        <label class="of-f"><span class="of-t">Пожелания</span><input name="wishes" maxlength="300" placeholder="Бюджет и интересы, по желанию"></label>
       </div>
       <button class="btn r" type="submit">Отправить заявку</button>
       <p class="of-note r">Отправляя заявку, вы соглашаетесь на обработку данных.</p>
@@ -1299,12 +1313,13 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';   /* the 
     form.addEventListener('submit',e=>{ e.preventDefault();
       if(rin.value.trim()) addStop(rin.value);
       const v=contact.value.trim(), re=via()==='mail'?/^\S+@\S+\.\S+$/:/^((@|https?:\/\/t\.me\/)[A-Za-z][A-Za-z0-9_]{4,31}|\+?\d[\d\s()-]{8,})$/;
-      const chk=[[nm,!nm.value.trim()],[contact,!re.test(v)],[rb,!stops.length],[dBtn,!(from&&to)]];
+      const F=form.elements, val=n=>F[n].value.trim();
+      const chk=[[nm,!nm.value.trim()],[contact,!re.test(v)],[F.citizenship,!val('citizenship')],[F.depart,!val('depart')],[F.travelers,!/\d/.test(val('travelers'))],[rb,!stops.length],[dBtn,!(from&&to)]];
       let first=null; chk.forEach(([el,bad])=>{ el.classList.toggle('bad',bad); if(bad&&!first) first=el; });
       if(first){ (first===rb?rin:first).focus({preventScroll:true}); return; }
       $('doneTxt').textContent=`Пришлём маршрут ${via()==='mail'?'на почту':'в Telegram'}: ${v}. Заявка и её статус будут в личном кабинете.`;
       /* shortcut: order saved through tlx-api (demo = this browser, real = Worker once config.js has its URL); a failed send is silent, add a retry notice before launch */
-      window.tlx&&tlx.createOrder({stops:[...stops],contact:v,plan:form.elements.plan.value,from:+from,to:+to}).catch(()=>{});
+      window.tlx&&tlx.createOrder({stops:[...stops],contact:v,plan:F.plan.value,from:+from,to:+to,citizenship:val('citizenship'),depart:val('depart'),travelers:val('travelers'),wishes:val('wishes')}).catch(()=>{});
       form.classList.add('sent'); });
     form.addEventListener('input',e=>e.target.classList.remove('bad'));
     setVia(); drawRoute();

@@ -220,7 +220,11 @@ input.in:focus{outline:0;border-color:var(--acc)}
         <div><span>Заказ</span><b>${esc(o.id)}</b></div>
         <div><span>Даты поездки</span><b>${fd(o.from)} — ${fd(o.to)}</b></div>
         <div><span>Тариф</span><b>${esc(o.plan)}</b></div>
-        <div><span>Стоимость</span><b>${money(o.price)}</b></div></div>
+        <div><span>Стоимость</span><b>${money(o.price)}</b></div>
+        ${o.depart ? `<div><span>Вылет из</span><b>${esc(o.depart)}</b></div>` : ''}
+        ${o.citizenship ? `<div><span>Гражданство</span><b>${esc(o.citizenship)}</b></div>` : ''}
+        ${o.travelers ? `<div><span>Кто едет</span><b>${esc(o.travelers)}</b></div>` : ''}
+        ${o.wishes ? `<div><span>Пожелания</span><b>${esc(o.wishes)}</b></div>` : ''}</div>
         <div class="acts">
           <a class="btn${ready ? '' : ' off'}" href="${ready ? esc(o.link || '#') : '#'}">Открыть маршрут</a>
           <a class="btn ghost${ready ? '' : ' off'}" href="${ready ? esc(o.pdf || '#') : '#'}">Скачать PDF</a>
