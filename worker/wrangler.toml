@@ -15,3 +15,7 @@ compatibility_date = "2025-01-01"
 binding = "DB"
 database_name = "travelux"
 database_id = "780466d9-693e-4cba-b4f6-ec21cd7de98f"
+
+[[kv_namespaces]]
+binding = "ROUTES"
+id = "063535d707a24db48520a15fcc6db132"

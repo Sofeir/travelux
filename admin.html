@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travelux · заявки</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#051A15;--ink:#E6FBF6;--mist:#9FC7BA;--acc:#1FD9A6;--line:rgba(230,251,246,.12)}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:#CFE7DE;font:15px/1.5 Inter,system-ui,sans-serif;padding:28px 20px 60px}
+main{max-width:1100px;margin:0 auto}h1{font:400 32px Prata,Georgia,serif;color:var(--ink);margin-bottom:18px}
+input,button,select{font:inherit;color:inherit}
+.in{padding:12px 18px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid var(--line);width:min(420px,100%)}
+.btn{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--ink)}
+.btn.on{background:var(--acc);color:#04241B;border-color:var(--acc)}.btn:disabled{opacity:.4;cursor:default}
+.row{display:grid;gap:10px;padding:18px 0;border-top:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}.top b{color:var(--ink);font-size:17px}.m{color:var(--mist);font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.err{color:#F2C78C;min-height:1.5em;margin-top:8px}
+label.file{cursor:pointer}label.file input{display:none}
+</style></head><body><main>
+<h1>Заявки</h1>
+<form id="kf"><input class="in" id="key" type="password" placeholder="Ключ администратора (worker/.admin-key)" autocomplete="off"> <button class="btn on">Войти</button></form>
+<p class="err" id="err"></p>
+<div id="list"></div>
+</main>
+<script src="config.js"></script>
+<script>
+(() => {
+  const API = (window.TLX_API || '').replace(/\/$/, ''), $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ST = { new: 'Принята', paid: 'Оплачено', work: 'В работе', done: 'Готово', cancel: 'Отменена' };
+  const fd = t => new Date(t).toLocaleDateString('ru', { day: 'numeric', month: 'short' });
+  const key = () => sessionStorage.getItem('tlx_admin') || '';
+  async function call(path, body) {
+    const r = await fetch(API + path, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json', 'x-admin-key': key() }, body: body && JSON.stringify(body) });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Нет связи с сервером'); return j;
+  }
+  async function load() {
+    $('err').textContent = '';
+    try {
+      const { orders } = await call('/api/admin/orders'); $('kf').hidden = true;
+      $('list').innerHTML = orders.length ? orders.map(o => `<div class="row" data-id="${esc(o.id)}">
+        <div class="top"><b>${esc(o.id)} · ${esc(o.stops.join(' → '))}</b><span>${fd(o.from)} — ${fd(o.to)} · ${esc(o.plan)} · ${o.price} ₽</span></div>
+        <div class="m">Контакт: ${esc(o.contact)}${o.guest ? ' (без входа, в кабинете не видна)' : ''} · Гражданство: ${esc(o.citizenship)} · Вылет: ${esc(o.depart)} · Кто едет: ${esc(o.travelers)}${o.wishes ? ' · Пожелания: ' + esc(o.wishes) : ''}</div>
+        <div class="acts">${Object.keys(ST).map(s => `<button class="btn${s === o.status ? ' on' : ''}" data-s="${s}">${ST[s]}</button>`).join('')}
+          <label class="btn file">${o.link === 'api' ? 'Заменить маршрут' : 'Загрузить маршрут (.html)'}<input type="file" accept=".html,text/html"></label></div></div>`).join('')
+        : '<p class="m">Заявок пока нет.</p>';
+    } catch (x) { $('kf').hidden = false; $('err').textContent = x.message; }
+  }
+  $('kf').onsubmit = e => { e.preventDefault(); sessionStorage.setItem('tlx_admin', $('key').value.trim()); load(); };
+  $('list').onclick = async e => {
+    const b = e.target.closest('[data-s]'); if (!b) return; b.disabled = true;
+    try { await call('/api/admin/status', { id: b.closest('.row').dataset.id, status: b.dataset.s }); await load(); } catch (x) { $('err').textContent = x.message; b.disabled = false; }
+  };
+  $('list').onchange = async e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    try { const r = await call('/api/admin/route', { id: e.target.closest('.row').dataset.id, html: await f.text() }); $('err').textContent = `Маршрут загружен (${r.kb} КБ). Поставьте статус «Готово», чтобы клиент его увидел.`; await load(); }
+    catch (x) { $('err').textContent = x.message; }
+  };
+  if (key()) load();
+})();
+</script>
+</body></html>

@@ -43,7 +43,9 @@
       const x = { id: 'TX-' + (1000 + all.length + 1), owner: k || null, contact, stops: o.stops, from: o.from, to: o.to, plan: o.plan, price: PRICE[o.plan] || 0, status: 'new', history: [{ s: 'new', t: n }], created: n, citizenship: o.citizenship, depart: o.depart, travelers: o.travelers, wishes: o.wishes || '' };
       all.push(x); S('tlx_orders', all); return x;
     },
-    async logout() { ls.removeItem('tlx_sess'); }
+    async logout() { ls.removeItem('tlx_sess'); },
+    async saveProfile(p) { const u = J('tlx_users', '{}'), k = sess(); Object.assign(u[k], p); S('tlx_users', u); return u[k]; },
+    async route() { throw new Error('В демо-режиме маршрута нет'); }
   };
 
   const real = {
@@ -52,7 +54,13 @@
     async me() { if (!ls.getItem('tlx_tok')) return null; try { return (await http('/api/me')).user; } catch { ls.removeItem('tlx_tok'); return null; } },
     async orders() { return (await http('/api/orders')).orders; },
     createOrder: o => http('/api/orders', o),
-    async logout() { try { await http('/api/logout', {}); } catch {} ls.removeItem('tlx_tok'); }
+    async logout() { try { await http('/api/logout', {}); } catch {} ls.removeItem('tlx_tok'); },
+    async saveProfile(p) { return (await http('/api/profile', p)).user; },
+    async route(id) {   // route page as text: it is served only with the owner's token
+      const r = await fetch(BASE + '/api/route?id=' + encodeURIComponent(id), { headers: { authorization: 'Bearer ' + ls.getItem('tlx_tok') } });
+      if (!r.ok) throw new Error('Маршрут пока недоступен');
+      return r.text();
+    }
   };
 
   window.tlx = { ...(BASE ? real : demo), demo: !BASE };

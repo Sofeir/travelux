@@ -1,0 +1,2 @@
+ALTER TABLE users ADD COLUMN citizenship TEXT;
+ALTER TABLE users ADD COLUMN depart TEXT;

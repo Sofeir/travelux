@@ -1310,6 +1310,10 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';   /* the 
 
     /* submit */
     const nm=form.elements.name;
+    /* logged-in client: fill name, contact, citizenship and departure from the profile */
+    window.tlx&&tlx.me().then(u=>{ if(!u) return; const E=form.elements;
+      [['name',u.name==='Путешественник'?'':u.name],['contact',u.login],['citizenship',u.citizenship],['depart',u.depart]].forEach(([k,v])=>{ if(v&&E[k]&&!E[k].value) E[k].value=v; });
+      if(E.via&&u.via) E.via.value=u.via; }).catch(()=>{});
     form.addEventListener('submit',e=>{ e.preventDefault();
       if(rin.value.trim()) addStop(rin.value);
       const v=contact.value.trim(), re=via()==='mail'?/^\S+@\S+\.\S+$/:/^((@|https?:\/\/t\.me\/)[A-Za-z][A-Za-z0-9_]{4,31}|\+?\d[\d\s()-]{8,})$/;

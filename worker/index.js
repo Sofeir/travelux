@@ -12,7 +12,9 @@ async function hash(pass, salt) {
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits']);
   return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode(salt), iterations: 100000 }, k, 256));
 }
-const pub = u => ({ name: u.name, login: u.login, via: u.via });
+const pub = u => ({ name: u.name, login: u.login, via: u.via, citizenship: u.citizenship || '', depart: u.depart || '' });
+const admin = (req, env) => env.ADMIN_KEY && req.headers.get('x-admin-key') === env.ADMIN_KEY;
+const num = id => parseInt(String(id).replace('TX-', ''), 10) - 1000;
 const row = r => ({ id: 'TX-' + (1000 + r.n), stops: JSON.parse(r.stops), from: r.d_from, to: r.d_to, plan: r.plan, price: r.price, status: r.status, history: JSON.parse(r.history), link: r.link, pdf: r.pdf, created: r.created, citizenship: r.citizenship, depart: r.depart, travelers: r.travelers, wishes: r.wishes });
 
 async function session(req, env) {
@@ -37,7 +39,7 @@ async function notify(env, o) {
 export default {
   async fetch(req, env, ctx) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
-    const path = new URL(req.url).pathname;
+    const url = new URL(req.url), path = url.pathname;
     const body = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
     try {
       if (path === '/api/register') {
@@ -59,6 +61,18 @@ export default {
         if (t) await env.DB.prepare('DELETE FROM sessions WHERE token=?').bind(t).run();
         return json({ ok: true });
       }
+      if (path === '/api/profile') {
+        const u = await session(req, env); if (!u) return fail('Нужен вход', 401);
+        const t = (v, n) => String(v || '').trim().slice(0, n);
+        await env.DB.prepare('UPDATE users SET name=?,citizenship=?,depart=? WHERE id=?').bind(t(body.name, 60) || u.name, t(body.citizenship, 60), t(body.depart, 60), u.id).run();
+        return json({ user: pub({ ...u, name: t(body.name, 60) || u.name, citizenship: t(body.citizenship, 60), depart: t(body.depart, 60) }) });
+      }
+      if (path === '/api/route') {   // the finished route page, only for the order's owner
+        const u = await session(req, env); if (!u) return fail('Нужен вход', 401);
+        const o = await env.DB.prepare('SELECT user_id FROM orders WHERE n=?').bind(num(url.searchParams.get('id'))).first();
+        const html = o && o.user_id === u.id && await env.ROUTES.get('route:' + num(url.searchParams.get('id')));
+        return html ? new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', ...CORS } }) : fail('Маршрут не найден', 404);
+      }
       if (path === '/api/me') { const u = await session(req, env); return u ? json({ user: pub(u) }) : fail('Нужен вход', 401); }
       if (path === '/api/orders' && req.method === 'GET') {
         const u = await session(req, env); if (!u) return fail('Нужен вход', 401);
@@ -77,9 +91,20 @@ export default {
         ctx.waitUntil(notify(env, o));
         return json({ id: o.id });
       }
-      if (path === '/api/admin/status') {   // you change a status: POST {id:'TX-1001', status:'work', link?, pdf?} with header x-admin-key
-        if (!env.ADMIN_KEY || req.headers.get('x-admin-key') !== env.ADMIN_KEY) return fail('Нет доступа', 403);
-        const n = parseInt(String(body.id).replace('TX-', ''), 10) - 1000;
+      if (path.startsWith('/api/admin/') && !admin(req, env)) return fail('Нет доступа', 403);
+      if (path === '/api/admin/orders') {
+        const { results } = await env.DB.prepare('SELECT * FROM orders ORDER BY created DESC LIMIT 300').all();
+        return json({ orders: results.map(r => ({ ...row(r), contact: r.contact, guest: !r.user_id })) });
+      }
+      if (path === '/api/admin/route') {   // POST {id, html}: stores the rendered route; the owner opens it from the cabinet
+        const n = num(body.id), html = String(body.html || '');
+        if (!(await env.DB.prepare('SELECT 1 FROM orders WHERE n=?').bind(n).first()) || !html.startsWith('<!doctype html>')) return fail('Заказ или файл не найден', 404);
+        await env.ROUTES.put('route:' + n, html);
+        await env.DB.prepare("UPDATE orders SET link='api' WHERE n=?").bind(n).run();
+        return json({ ok: true, kb: Math.round(html.length / 1024) });
+      }
+      if (path === '/api/admin/status') {   // POST {id:'TX-1001', status:'work'} with header x-admin-key
+        const n = num(body.id);
         const o = await env.DB.prepare('SELECT * FROM orders WHERE n=?').bind(n).first();
         if (!o || !STATUSES.includes(body.status)) return fail('Заказ или статус не найден', 404);
         const h = JSON.parse(o.history); h.push({ s: body.status, t: Date.now() });

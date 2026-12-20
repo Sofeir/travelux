@@ -99,6 +99,7 @@ input.in:focus{outline:0;border-color:var(--acc)}
 .kv div:last-child{border:0;padding:0}
 .kv span{color:var(--mist)}
 .kv b{font-weight:500;text-align:right}
+.pf{display:grid;gap:14px;margin-top:26px}.pf label{display:grid;gap:6px}.pf label span{font-size:13px;color:var(--mist);padding-left:20px}.pf .sub{margin:0}.pf .btn{justify-self:start}
 .acts{display:grid;gap:10px;margin-top:24px}
 .note{color:var(--mist);font-size:13px;margin-top:4px;text-align:center}
 .prof{max-width:520px;padding:34px}
@@ -155,6 +156,13 @@ input.in:focus{outline:0;border-color:var(--acc)}
     </div>
     <div class="glass prof">
       <div class="kv" id="prof"></div>
+      <form class="pf" id="pForm" novalidate>
+        <label><span>Имя</span><input class="in" name="name" maxlength="60" autocomplete="name"></label>
+        <label><span>Гражданство</span><input class="in" name="citizenship" maxlength="60" placeholder="Например, Россия"></label>
+        <label><span>Город вылета</span><input class="in" name="depart" maxlength="60" placeholder="Например, Москва"></label>
+        <p class="sub">Подставим в новую заявку, чтобы не вводить заново.</p>
+        <button class="btn" type="submit" id="pBtn">Сохранить</button>
+      </form>
       <div class="acts"><a class="btn ghost" href="hero-v2.html#order">Новая заявка</a><button class="btn ghost" type="button" id="out">Выйти</button></div>
     </div>
   </section>
@@ -226,19 +234,36 @@ input.in:focus{outline:0;border-color:var(--acc)}
         ${o.travelers ? `<div><span>Кто едет</span><b>${esc(o.travelers)}</b></div>` : ''}
         ${o.wishes ? `<div><span>Пожелания</span><b>${esc(o.wishes)}</b></div>` : ''}</div>
         <div class="acts">
-          <a class="btn${ready ? '' : ' off'}" href="${ready ? esc(o.link || '#') : '#'}">Открыть маршрут</a>
-          <a class="btn ghost${ready ? '' : ' off'}" href="${ready ? esc(o.pdf || '#') : '#'}">Скачать PDF</a>
+          <button type="button" class="btn${ready ? '' : ' off'}" data-route="view">Открыть маршрут</button>
+          <button type="button" class="btn ghost${ready ? '' : ' off'}" data-route="pdf">Скачать PDF</button>
           <a class="btn ghost" href="hero-v2.html#order">Повторить заказ</a>
           ${ready ? '' : '<p class="note">Маршрут и PDF появятся здесь, когда заказ будет готов.</p>'}
         </div></div>`;
-    show('vOrder');
+    $('det').dataset.id = o.id; show('vOrder');
   }
+  /* the route lives behind the owner's token, so it opens as a local copy; PDF = the browser's «Save as PDF» */
+  $('det').onclick = async e => {
+    const b = e.target.closest('[data-route]'); if (!b || b.classList.contains('off')) return;
+    const w = window.open('', '_blank');   // opened before the await, so popup blockers allow it
+    try {
+      let html = await tlx.route($('det').dataset.id);
+      if (b.dataset.route === 'pdf') html = html.replace('</body>', '<script>addEventListener("load",()=>setTimeout(print,400))<\/script></body>');
+      const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      if (w) w.location = url; else location.href = url;
+    } catch (x) { if (w) w.close(); alert(x.message); }
+  };
   $('back').onclick = () => show('vList');
 
   /* profile, nav */
   document.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return;
-    if (b.dataset.v === 'prof') { $('prof').innerHTML = `<div><span>Имя</span><b>${esc(user.name)}</b></div><div><span>Вход</span><b>${esc(user.login)}</b></div><div><span>Куда присылаем</span><b>${user.via === 'mail' ? 'Почта' : 'Telegram'}</b></div>`; show('vProf'); }
+    if (b.dataset.v === 'prof') {
+      $('prof').innerHTML = `<div><span>Вход</span><b>${esc(user.login)}</b></div><div><span>Куда присылаем</span><b>${user.via === 'mail' ? 'Почта' : 'Telegram'}</b></div>`;
+      ['name', 'citizenship', 'depart'].forEach(k => $('pForm')[k].value = user[k] || ''); $('pBtn').textContent = 'Сохранить'; show('vProf'); }
     else show('vList'); });
+  $('pForm').onsubmit = async e => {
+    e.preventDefault(); const p = Object.fromEntries(new FormData($('pForm'))); $('pBtn').disabled = true;
+    try { user = { ...user, ...(await tlx.saveProfile(p)) }; $('pBtn').textContent = 'Сохранено'; } catch (x) { $('pBtn').textContent = x.message; } finally { $('pBtn').disabled = false; }
+  };
   $('out').onclick = async () => { await tlx.logout(); user = null; show('vAuth'); };
   addEventListener('keydown', e => { if (e.key === 'Escape' && $('vOrder').classList.contains('on')) show('vList'); });
 
