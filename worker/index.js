@@ -67,10 +67,10 @@ export default {
         await env.DB.prepare('UPDATE users SET name=?,citizenship=?,depart=? WHERE id=?').bind(t(body.name, 60) || u.name, t(body.citizenship, 60), t(body.depart, 60), u.id).run();
         return json({ user: pub({ ...u, name: t(body.name, 60) || u.name, citizenship: t(body.citizenship, 60), depart: t(body.depart, 60) }) });
       }
-      if (path === '/api/route') {   // the finished route page, only for the order's owner
+      if (path === '/api/route') {   // the finished route page: only the owner, only when the order is done
         const u = await session(req, env); if (!u) return fail('Нужен вход', 401);
-        const o = await env.DB.prepare('SELECT user_id FROM orders WHERE n=?').bind(num(url.searchParams.get('id'))).first();
-        const html = o && o.user_id === u.id && await env.ROUTES.get('route:' + num(url.searchParams.get('id')));
+        const n = num(url.searchParams.get('id')), o = await env.DB.prepare('SELECT user_id,status FROM orders WHERE n=?').bind(n).first();
+        const html = o && o.user_id === u.id && o.status === 'done' && await env.ROUTES.get('route:' + n);
         return html ? new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', ...CORS } }) : fail('Маршрут не найден', 404);
       }
       if (path === '/api/me') { const u = await session(req, env); return u ? json({ user: pub(u) }) : fail('Нужен вход', 401); }
