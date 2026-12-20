@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Travelux — первый экран</title>
+<title>Travelux — готовый маршрут поездки за несколько часов</title>
+<meta name="description" content="Маршрут по дням, перелёты, отели, еда, документы и смета под вашу страну и бюджет. Страница и PDF, всё в личном кабинете. От 990 ₽.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23051A15%27/%3E%3Cpath d=%27M8 9h16v3h-6.5v12h-3V12H8z%27 fill=%27%231FD9A6%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#051A15">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prata&display=swap&subset=cyrillic" rel="stylesheet">
@@ -474,6 +477,7 @@ body:not(.ready) .nav{opacity:0;pointer-events:none}
 .foot .brand span{display:inline}
 .order-form .btn{justify-content:center;border:0;font-family:inherit;cursor:pointer}
 .of-note{font-size:13px;line-height:1.55;color:var(--mist);text-align:center}
+.of-err{margin-top:14px;font-size:14px;line-height:1.5;color:#E8998D;text-align:center}
 .of-done{display:none;text-align:center;padding:clamp(20px,5vh,56px) 0}
 .of-done h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,40px);margin-bottom:14px}
 .of-done p{font-size:16px;line-height:1.65;color:#B9D8CD}
@@ -902,6 +906,7 @@ html.lenis,html.lenis body{height:auto}
         <label class="of-f"><span class="of-t">Пожелания</span><input name="wishes" maxlength="300" placeholder="Бюджет и интересы, по желанию"></label>
       </div>
       <button class="btn r" type="submit">Отправить заявку</button>
+      <p class="of-err" id="ofErr" role="alert" hidden></p>
       <p class="of-note r">Отправляя заявку, вы соглашаетесь на обработку данных.</p>
       <div class="cal" id="cal" role="dialog" aria-label="Даты поездки" tabindex="-1">
         <div class="cal-top"><h3>Даты поездки</h3>
@@ -1314,7 +1319,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';   /* the 
     window.tlx&&tlx.me().then(u=>{ if(!u) return; const E=form.elements;
       [['name',u.name==='Путешественник'?'':u.name],['contact',u.login],['citizenship',u.citizenship],['depart',u.depart]].forEach(([k,v])=>{ if(v&&E[k]&&!E[k].value) E[k].value=v; });
       if(E.via&&u.via) E.via.value=u.via; }).catch(()=>{});
-    form.addEventListener('submit',e=>{ e.preventDefault();
+    form.addEventListener('submit',async e=>{ e.preventDefault();
       if(rin.value.trim()) addStop(rin.value);
       const v=contact.value.trim(), re=via()==='mail'?/^\S+@\S+\.\S+$/:/^((@|https?:\/\/t\.me\/)[A-Za-z][A-Za-z0-9_]{4,31}|\+?\d[\d\s()-]{8,})$/;
       const F=form.elements, val=n=>F[n].value.trim();
@@ -1322,9 +1327,11 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';   /* the 
       let first=null; chk.forEach(([el,bad])=>{ el.classList.toggle('bad',bad); if(bad&&!first) first=el; });
       if(first){ (first===rb?rin:first).focus({preventScroll:true}); return; }
       $('doneTxt').textContent=`Пришлём маршрут ${via()==='mail'?'на почту':'в Telegram'}: ${v}. Заявка и её статус будут в личном кабинете.`;
-      /* shortcut: order saved through tlx-api (demo = this browser, real = Worker once config.js has its URL); a failed send is silent, add a retry notice before launch */
-      window.tlx&&tlx.createOrder({stops:[...stops],contact:v,plan:F.plan.value,from:+from,to:+to,citizenship:val('citizenship'),depart:val('depart'),travelers:val('travelers'),wishes:val('wishes')}).catch(()=>{});
-      form.classList.add('sent'); });
+      /* order saved through tlx-api (demo = this browser, real = Worker); the thank-you screen shows only after the server accepted it */
+      const sb=form.querySelector('[type=submit]'), er=$('ofErr'); er.hidden=true; sb.disabled=true;
+      try{ await tlx.createOrder({stops:[...stops],contact:v,plan:F.plan.value,from:+from,to:+to,citizenship:val('citizenship'),depart:val('depart'),travelers:val('travelers'),wishes:val('wishes')}); form.classList.add('sent'); }
+      catch(x){ er.textContent=(x&&x.message?x.message:'Не удалось отправить')+'. Заявка не ушла, попробуйте ещё раз.'; er.hidden=false; }
+      finally{ sb.disabled=false; } });
     form.addEventListener('input',e=>e.target.classList.remove('bad'));
     setVia(); drawRoute();
   }
