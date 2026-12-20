@@ -220,7 +220,7 @@ input.in:focus{outline:0;border-color:var(--acc)}
 
   /* order */
   function open(o) {
-    const hist = [...o.history].sort((a, b) => a.t - b.t), last = hist.length - 1, ready = o.status === 'done';
+    const hist = [...o.history].sort((a, b) => a.t - b.t), last = hist.length - 1, ready = o.status === 'done' && !!o.link;
     $('det').innerHTML = `
       <div class="glass"><span class="st ${o.status}">${ST[o.status]}</span><h2>${esc(route(o))}</h2>
         <ul class="tl">${hist.map((h, i) => `<li class="${i === last ? (h.s === 'cancel' ? 'cancel' : 'cur') : ''}"><b>${ST[h.s]}</b><small>${fdy(h.t)}${i === last ? ' · ' + TXT[h.s] : ''}</small></li>`).join('')}</ul></div>
@@ -241,15 +241,19 @@ input.in:focus{outline:0;border-color:var(--acc)}
         </div></div>`;
     $('det').dataset.id = o.id; show('vOrder');
   }
-  /* the route lives behind the owner's token, so it opens as a local copy; PDF = the browser's «Save as PDF» */
+  /* the route lives behind the owner's token, so it opens as a local copy in a sandboxed frame:
+     its scripts get no access to this site's storage. PDF = the browser's «Save as PDF» */
   $('det').onclick = async e => {
     const b = e.target.closest('[data-route]'); if (!b || b.classList.contains('off')) return;
     const w = window.open('', '_blank');   // opened before the await, so popup blockers allow it
     try {
       let html = await tlx.route($('det').dataset.id);
       if (b.dataset.route === 'pdf') html = html.replace('</body>', '<script>addEventListener("load",()=>setTimeout(print,400))<\/script></body>');
-      const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-      if (w) w.location = url; else location.href = url;
+      if (!w) throw new Error('Разрешите всплывающие окна для этого сайта и нажмите ещё раз');
+      w.opener = null;
+      w.document.write('<!doctype html><meta charset="utf-8"><title>Маршрут — Travelux</title><style>html,body,iframe{margin:0;width:100%;height:100%;border:0;display:block;background:#051A15}</style><iframe sandbox="allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>');
+      w.document.close();
+      w.document.querySelector('iframe').srcdoc = html;
     } catch (x) { if (w) w.close(); alert(x.message); }
   };
   $('back').onclick = () => show('vList');
