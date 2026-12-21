@@ -7,6 +7,8 @@
 <meta name="description" content="Маршрут по дням, перелёты, отели, еда, документы и смета под вашу страну и бюджет. Страница и PDF, всё в личном кабинете. От 990 ₽.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23051A15%27/%3E%3Cpath d=%27M8 9h16v3h-6.5v12h-3V12H8z%27 fill=%27%231FD9A6%27/%3E%3C/svg%3E">
 <meta name="theme-color" content="#051A15">
+<script>/* a link to a block (hero-v2.html#order) skips the intro: the visitor goes straight there */
+if(location.hash.length>1)document.documentElement.classList.add('noIntro')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prata&display=swap&subset=cyrillic" rel="stylesheet">
@@ -124,6 +126,7 @@ h1 em{font-style:normal;color:transparent;-webkit-background-clip:text;backgroun
   background:var(--bg0);
   transition:opacity .9s ease .45s, visibility 0s linear 1.5s}
 #intro.out{opacity:0;visibility:hidden}
+.noIntro #intro{display:none}
 #intro .stage{position:relative;display:flex;justify-content:center;width:100%;
   transition:transform 1.15s cubic-bezier(.7,0,.25,1), opacity .7s ease .3s}
 #intro.out .stage{transform:translateY(-75vh) scale(.92);opacity:0}
@@ -477,6 +480,32 @@ body:not(.ready) .nav{opacity:0;pointer-events:none}
 .foot .brand span{display:inline}
 .order-form .btn{justify-content:center;border:0;font-family:inherit;cursor:pointer}
 .of-note{font-size:13px;line-height:1.55;color:var(--mist);text-align:center}
+.of-t .opt{font-style:normal;font-weight:400;color:rgba(159,199,186,.6)}
+.of-row{position:relative}.of-row:focus-within{z-index:7}.of-f{position:relative}.of-wide{grid-column:1/-1}
+/* autocomplete list and the "who travels" sheet: solid panels like the calendar, no blur */
+.cb,.trv{z-index:8;border-radius:22px;background:#0A2720;border:1px solid rgba(230,251,246,.16);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.cb[hidden],.trv[hidden]{display:none}
+.cb{position:absolute;left:0;right:0;min-width:240px;top:calc(100% + 6px);max-height:312px;overflow-y:auto;margin:0;padding:6px;list-style:none;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(230,251,246,.25) transparent}
+.cb li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;font-size:15px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.cb li small{font-size:12px;color:var(--mist)}
+.cb li.on,.cb li:hover{background:rgba(230,251,246,.1)}
+.of-trv i::before{width:7px;height:7px;margin:-5px 0 0 -4px;border:solid var(--ink);border-width:0 2px 2px 0;border-radius:0;background:none;transform:rotate(45deg)}
+.of-trv i::after{display:none}
+.trv{position:absolute;right:0;top:calc(100% + 6px);width:max(100%,330px);padding:6px 18px 16px;outline:0}
+.trv-r{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid rgba(230,251,246,.08)}
+.trv-r strong{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+.trv-r small{display:block;margin-top:2px;font-size:12px;line-height:1.4;color:var(--mist)}
+.trv-kids .trv-r{padding:8px 0 8px 14px}.trv-kids .trv-r strong{font-size:14px;font-weight:500}
+.stp{display:flex;flex:none;align-items:center;gap:12px}
+.stp output{min-width:46px;text-align:center;font-size:16px;font-weight:600;color:var(--ink)}
+.stp button{all:unset;position:relative;width:34px;height:34px;border-radius:50%;background:rgba(230,251,246,.1);cursor:pointer;transition:background .3s,opacity .3s}
+.stp button:hover{background:rgba(230,251,246,.2)}
+.stp button:disabled{opacity:.3;cursor:default}
+.stp button:focus-visible{outline:2px solid var(--acc)}
+.stp button::before,.stp button::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--ink)}
+.stp .pl::after{transform:rotate(90deg)}.stp .mi::after{display:none}
+.trv .btn{width:100%;justify-content:center;margin-top:12px;padding:13px}
+.of-done .btn{margin-top:24px}.of-done [hidden]{display:none}
 .of-err{margin-top:14px;font-size:14px;line-height:1.5;color:#E8998D;text-align:center}
 .of-done{display:none;text-align:center;padding:clamp(20px,5vh,56px) 0}
 .of-done h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,40px);margin-bottom:14px}
@@ -517,6 +546,8 @@ body:not(.ready) .nav{opacity:0;pointer-events:none}
   .of-lab .seg{flex:1}
   .seg label{flex:1;text-align:center}
   .of-f>input,.of-date{padding:12px 18px}
+  .of-3 .of-f{position:static}                   /* two columns: the list takes the whole row width instead of a half-width strip */
+  .trv{left:0;right:0;width:auto}
   .route-box{min-height:48px}
   .cal{padding:18px;gap:10px}
   .cal-months{grid-template-columns:1fr}
@@ -879,8 +910,8 @@ html.lenis,html.lenis body{height:auto}
       <div class="of-row r">
         <label class="of-f"><span class="of-t">Имя</span><input name="name" autocomplete="name" placeholder="Как к вам обращаться"></label>
         <div class="of-f">
-          <div class="of-lab"><span class="of-t">Прислать в</span>
-            <div class="seg" role="radiogroup" aria-label="Куда прислать маршрут">
+          <div class="of-lab"><span class="of-t">Связаться через</span>
+            <div class="seg" role="radiogroup" aria-label="Как с вами связаться">
               <label><input type="radio" name="via" value="tg" checked><span>Telegram</span></label>
               <label><input type="radio" name="via" value="mail"><span>Почта</span></label>
             </div></div>
@@ -888,10 +919,18 @@ html.lenis,html.lenis body{height:auto}
         </div>
       </div>
       <div class="of-row of-3 r">
-        <label class="of-f"><span class="of-t">Гражданство</span><input name="citizenship" list="ctzList" autocomplete="country-name" placeholder="Гражданство"></label>
-        <label class="of-f"><span class="of-t">Вылет из</span><input name="depart" autocomplete="address-level2" placeholder="Город вылета"></label>
-        <label class="of-f"><span class="of-t">Кто едет</span><input name="travelers" placeholder="2 взрослых, ребёнок 7 лет"></label>
-        <datalist id="ctzList"><option value="Россия"><option value="Беларусь"><option value="Казахстан"><option value="Узбекистан"><option value="Кыргызстан"><option value="Армения"><option value="Азербайджан"><option value="Грузия"><option value="Таджикистан"><option value="Молдова"><option value="Украина"><option value="Германия"><option value="Израиль"></datalist>
+        <label class="of-f"><span class="of-t">Гражданство</span><input name="citizenship" id="ctz" autocomplete="off" placeholder="Гражданство"></label>
+        <label class="of-f"><span class="of-t">Вылет из</span><input name="depart" id="dep" autocomplete="off" placeholder="Город вылета"></label>
+        <div class="of-f"><span class="of-t" id="trvL">Кто едет</span>
+          <input type="hidden" name="travelers" value="2 взрослых">
+          <button type="button" class="of-date of-trv set" id="trvBtn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="trvL trvBtn"><span>2 взрослых</span><i aria-hidden="true"></i></button>
+          <div class="trv" id="trvPan" role="dialog" aria-label="Кто едет" tabindex="-1" hidden>
+            <div class="trv-r"><div><strong>Взрослые</strong><small>от 18 лет</small></div><div class="stp" data-k="a"><button type="button" class="mi" aria-label="Меньше взрослых"></button><output>2</output><button type="button" class="pl" aria-label="Больше взрослых"></button></div></div>
+            <div class="trv-r"><div><strong>Дети</strong><small>от 2 до 17 лет, возраст укажите ниже</small></div><div class="stp" data-k="k"><button type="button" class="mi" aria-label="Меньше детей"></button><output>0</output><button type="button" class="pl" aria-label="Больше детей"></button></div></div>
+            <div class="trv-kids"></div>
+            <div class="trv-r"><div><strong>Младенцы</strong><small>до 2 лет</small></div><div class="stp" data-k="i"><button type="button" class="mi" aria-label="Меньше младенцев"></button><output>0</output><button type="button" class="pl" aria-label="Больше младенцев"></button></div></div>
+            <button type="button" class="btn" id="trvOk">Готово</button>
+          </div></div>
       </div>
       <div class="of-f r">
         <div class="of-lab"><span class="of-t" id="routeL">Маршрут по порядку</span><em id="routeN"></em></div>
@@ -903,7 +942,8 @@ html.lenis,html.lenis body{height:auto}
           <span class="of-t">Даты поездки</span>
           <button type="button" class="of-date" id="dateBtn" aria-haspopup="dialog"><span>Выберите даты</span><i aria-hidden="true"></i></button>
         </div>
-        <label class="of-f"><span class="of-t">Пожелания</span><input name="wishes" maxlength="300" placeholder="Бюджет и интересы, по желанию"></label>
+        <label class="of-f"><span class="of-t">Бюджет <i class="opt">по желанию</i></span><input name="budget" maxlength="80" autocomplete="off" placeholder="Бюджет на всех, например 200 000 ₽"></label>
+        <label class="of-f of-wide"><span class="of-t">Что хотите увидеть и попробовать <i class="opt">по желанию</i></span><input name="wishes" maxlength="190" autocomplete="off" placeholder="Например: музеи, местная еда, без ранних подъёмов"></label>
       </div>
       <button class="btn r" type="submit">Отправить заявку</button>
       <p class="of-err" id="ofErr" role="alert" hidden></p>
@@ -914,7 +954,7 @@ html.lenis,html.lenis body{height:auto}
         <div class="cal-months" id="calMonths"></div>
         <div class="cal-foot"><span id="calSum"></span><button type="button" class="cal-reset" id="calReset">Сбросить</button><button type="button" class="btn" id="calOk" disabled>Готово</button></div>
       </div>
-      <div class="of-done" role="status"><h3>Заявка принята</h3><p id="doneTxt"></p></div>
+      <div class="of-done" role="status"><h3>Заявка принята</h3><p id="doneTxt"></p><a class="btn" id="doneLink" href="cabinet.html" hidden>Открыть личный кабинет</a></div>
     </form>
   </div>
  </div>
@@ -1314,9 +1354,68 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';   /* the 
     cal.addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.stopPropagation(); closeCal(false); } });
 
     /* submit */
+
+    /* ---- lists for the autocomplete: "Name|aliases" for countries, "Name|country|aliases" for cities ---- */
+    const CTZ='Россия|рф,russia;Беларусь|белоруссия,belarus;Казахстан|kz;Узбекистан|uz;Кыргызстан|киргизия;Армения;Азербайджан;Грузия;Таджикистан;Туркменистан;Молдова|молдавия;Украина;Германия|germany,deutschland;Франция|france;Италия|italy;Испания|spain;Великобритания|англия,uk,britain;Польша;Чехия;Австрия;Швейцария;Нидерланды|голландия;Бельгия;Швеция;Норвегия;Финляндия;Дания;Ирландия;Португалия;Греция;Турция|turkey,turkiye;Кипр;Болгария;Румыния;Венгрия;Сербия;Черногория;Хорватия;Словения;Словакия;Литва;Латвия;Эстония;Албания;Северная Македония|македония;Босния и Герцеговина|босния;Исландия;Люксембург;Мальта;Израиль;ОАЭ|эмираты,uae;Саудовская Аравия|саудовская;Катар;Бахрейн;Кувейт;Оман;Иордания;Ливан;Египет;Марокко;Тунис;Алжир;ЮАР|южная африка;Нигерия;Кения;Эфиопия;Танзания;Китай|china,кнр;Япония;Южная Корея|корея;Северная Корея|кндр;Монголия;Вьетнам;Таиланд;Индонезия;Малайзия;Сингапур;Филиппины;Индия;Шри-Ланка;Непал;Пакистан;Бангладеш;Афганистан;Иран;Ирак;Камбоджа;Лаос;Мьянма;США|usa,америка,штаты;Канада;Мексика;Бразилия;Аргентина;Чили;Колумбия;Перу;Куба;Доминикана|доминиканская республика;Венесуэла;Эквадор;Уругвай;Австралия;Новая Зеландия';
+    const CITY='Москва|Россия|мск,msk,svo,dme,vko;Санкт-Петербург|Россия|спб,питер,led,петербург,ленинград;Екатеринбург|Россия|екб,ект,екат,svx,свердловск;Новосибирск|Россия|нск,нсб,ovb;Казань|Россия|kzn;Нижний Новгород|Россия|нн,goj;Краснодар|Россия|krr;Сочи|Россия|aer;Самара|Россия|kuf;Уфа|Россия|ufa;Ростов-на-Дону|Россия|ростов,rov;Красноярск|Россия|kja;Челябинск|Россия|чел,ово;Пермь|Россия|pee;Воронеж|Россия|voz;Волгоград|Россия|vog;Омск|Россия|oms;Тюмень|Россия|tjm;Иркутск|Россия|ikt;Владивосток|Россия|vvo,владик;Хабаровск|Россия|khv;Калининград|Россия|kgd;Минеральные Воды|Россия|mrv,минводы;Симферополь|Россия|sip,крым;Саратов|Россия|rtw;Ижевск|Россия|iwa;Барнаул|Россия|bax;Томск|Россия|tof;Кемерово|Россия|kem;Оренбург|Россия|ren;Астрахань|Россия|asf;Махачкала|Россия|mcx;Мурманск|Россия|mmk;Архангельск|Россия|arh;Якутск|Россия|yks;Улан-Удэ|Россия|uud;Чита|Россия|hta;Сургут|Россия|sgc;Тула|Россия;Рязань|Россия;Ярославль|Россия;Тверь|Россия;Владимир|Россия;Иваново|Россия;Киров|Россия;Липецк|Россия;Курск|Россия;Белгород|Россия;Брянск|Россия;Смоленск|Россия;Калуга|Россия;Пенза|Россия;Ульяновск|Россия;Чебоксары|Россия;Тольятти|Россия;Новокузнецк|Россия;Магнитогорск|Россия;Набережные Челны|Россия;Сыктывкар|Россия;Петрозаводск|Россия;Великий Новгород|Россия;Псков|Россия;Вологда|Россия;Анапа|Россия;Геленджик|Россия;Севастополь|Россия;Южно-Сахалинск|Россия;Петропавловск-Камчатский|Россия;Магадан|Россия;Норильск|Россия;Нижневартовск|Россия;Новый Уренгой|Россия;Грозный|Россия;Владикавказ|Россия;Нальчик|Россия;Ставрополь|Россия;Минск|Беларусь|msq;Гомель|Беларусь;Брест|Беларусь;Витебск|Беларусь;Гродно|Беларусь;Могилёв|Беларусь;Алматы|Казахстан|ala,алма-ата;Астана|Казахстан|nqz,нур-султан;Шымкент|Казахстан;Караганда|Казахстан;Актобе|Казахстан;Атырау|Казахстан;Ташкент|Узбекистан|tas;Самарканд|Узбекистан;Бухара|Узбекистан;Бишкек|Кыргызстан|frU;Ош|Кыргызстан;Ереван|Армения|evn;Баку|Азербайджан|gyd;Тбилиси|Грузия|tbs;Батуми|Грузия|bus;Душанбе|Таджикистан|dyu;Ашхабад|Туркменистан;Кишинёв|Молдова|kiv;Киев|Украина|kbp;Одесса|Украина;Берлин|Германия|ber;Мюнхен|Германия|muc;Франкфурт-на-Майне|Германия|fra,франкфурт;Гамбург|Германия;Кёльн|Германия;Дюссельдорф|Германия;Штутгарт|Германия;Париж|Франция|cdg,par;Лион|Франция;Марсель|Франция;Ницца|Франция;Лондон|Великобритания|lhr,lon;Манчестер|Великобритания;Рим|Италия|fco;Милан|Италия|mxp;Венеция|Италия;Неаполь|Италия;Флоренция|Италия;Мадрид|Испания|mad;Барселона|Испания|bcn;Валенсия|Испания;Лиссабон|Португалия|lis;Порту|Португалия;Амстердам|Нидерланды|ams;Брюссель|Бельгия;Вена|Австрия|vie;Цюрих|Швейцария|zrh;Женева|Швейцария;Прага|Чехия|prg;Варшава|Польша|waw;Краков|Польша;Будапешт|Венгрия|bud;Афины|Греция|ath;Стокгольм|Швеция;Осло|Норвегия;Хельсинки|Финляндия;Копенгаген|Дания;Дублин|Ирландия;Белград|Сербия;Загреб|Хорватия;Бухарест|Румыния;София|Болгария;Рига|Латвия;Вильнюс|Литва;Таллин|Эстония;Стамбул|Турция|ist,saw;Анкара|Турция;Анталья|Турция|ayt;Измир|Турция;Дубай|ОАЭ|dxb;Абу-Даби|ОАЭ|auh;Шарджа|ОАЭ;Доха|Катар|doh;Тель-Авив|Израиль|tlv;Каир|Египет|cai;Шарм-эш-Шейх|Египет|ssh;Хургада|Египет|hrg;Тегеран|Иран;Пекин|Китай|bjs,pek,pkx;Шанхай|Китай|pvg,sha;Гуанчжоу|Китай|can;Шэньчжэнь|Китай|szx;Гонконг|Китай|hkg;Чэнду|Китай|ctu;Ханчжоу|Китай;Сиань|Китай;Харбин|Китай;Урумчи|Китай;Токио|Япония|tyo,nrt,hnd;Осака|Япония|kix;Сеул|Южная Корея|icn,sel;Бангкок|Таиланд|bkk;Пхукет|Таиланд|hkt;Сингапур|Сингапур|sin;Куала-Лумпур|Малайзия|kul;Джакарта|Индонезия;Денпасар (Бали)|Индонезия|бали,dps;Ханой|Вьетнам|han;Хошимин|Вьетнам|sgn;Дели|Индия|del;Мумбаи|Индия|bom;Коломбо|Шри-Ланка;Катманду|Непал;Нью-Йорк|США|nyc,jfk;Лос-Анджелес|США|lax;Чикаго|США;Майами|США;Сан-Франциско|США;Торонто|Канада;Мехико|Мексика;Сидней|Австралия;Мельбурн|Австралия';
+    const fold=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9]+/g,' ').trim();
+    const load=(raw,cities)=>raw.split(';').map(l=>{ const a=l.split('|'), k=(cities?a[2]:a[1])||''; return {n:a[0],f:fold(a[0]),s:cities?a[1]:'',k:k.split(',').filter(Boolean).map(fold)}; });
+    /* autocomplete: the list opens under the field, the visitor picks, so spelling mistakes stay out. Free text still works */
+    const combo=(inp,items)=>{
+      const ul=document.createElement('ul'); ul.className='cb'; ul.id=inp.id+'Cb'; ul.setAttribute('role','listbox'); ul.hidden=true; inp.after(ul);
+      inp.setAttribute('role','combobox'); inp.setAttribute('aria-autocomplete','list'); inp.setAttribute('aria-controls',ul.id); inp.setAttribute('aria-expanded','false');
+      let list=[], act=-1;
+      const find=q=>{ q=fold(q); if(!q) return items.slice(0,8);
+        const rank=x=>x.f===q||x.k.includes(q)?1:x.f.startsWith(q)?2:x.k.some(k=>k.startsWith(q))?3:x.f.split(' ').some(w=>w.startsWith(q))?4:x.f.includes(q)?5:0;
+        return items.map(x=>[rank(x),x]).filter(a=>a[0]).sort((a,b)=>a[0]-b[0]).slice(0,8).map(a=>a[1]); };
+      const mark=i=>{ act=i; [...ul.children].forEach((li,j)=>li.classList.toggle('on',j===i));
+        inp.setAttribute('aria-activedescendant',i>=0?ul.children[i].id:''); if(i>=0) ul.children[i].scrollIntoView({block:'nearest'}); };
+      const close=()=>{ ul.hidden=true; inp.setAttribute('aria-expanded','false'); act=-1; };
+      const pick=x=>{ inp.value=x.n; inp.classList.remove('bad'); close(); };
+      const open=()=>{ list=find(inp.value); if(!list.length){ close(); return; }
+        ul.replaceChildren(...list.map((x,i)=>{ const li=document.createElement('li'); li.id=ul.id+i; li.setAttribute('role','option'); li.textContent=x.n;
+          if(x.s){ const sm=document.createElement('small'); sm.textContent=x.s; li.append(sm); }
+          li.addEventListener('mousedown',e=>{ e.preventDefault(); pick(x); }); return li; }));
+        ul.hidden=false; inp.setAttribute('aria-expanded','true'); mark(-1); };
+      inp.addEventListener('input',open); inp.addEventListener('focus',open);
+      inp.addEventListener('blur',()=>{ close(); const m=find(inp.value); if(inp.value.trim()&&m.length===1) inp.value=m[0].n; });   /* "ект" alone is finished as Екатеринбург */
+      inp.addEventListener('keydown',e=>{ const k=e.key;
+        if(k==='ArrowDown'||k==='ArrowUp'){ if(ul.hidden) open(); if(!list.length) return; e.preventDefault(); mark((act+(k==='ArrowDown'?1:-1)+list.length)%list.length); }
+        else if(k==='Enter'&&!ul.hidden){ const i=act>=0?act:inp.value.trim()?0:-1; if(i>=0){ e.preventDefault(); pick(list[i]); } }
+        else if(k==='Escape'&&!ul.hidden){ e.preventDefault(); close(); }
+        else if(k==='Tab') close(); });
+    };
+    combo($('ctz'),load(CTZ,false)); combo($('dep'),load(CITY,true));
+
+    /* who travels: steppers with the age limits written out, so nobody has to guess what counts as a child */
+    const trv=(()=>{
+      const btn=$('trvBtn'), pan=$('trvPan'), out=form.elements.travelers, kidsBox=pan.querySelector('.trv-kids'), S={a:2,k:[],i:0};
+      const pl=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
+      const text=()=>[S.a+' '+pl(S.a,'взрослый','взрослых','взрослых'),
+        S.k.length?(S.k.length===1?'ребёнок ':'дети: ')+S.k.map(n=>n+' '+pl(n,'год','года','лет')).join(', '):'',
+        S.i?S.i+' '+pl(S.i,'младенец','младенца','младенцев'):''].filter(Boolean).join(', ');
+      const draw=()=>{ S.i=Math.min(S.i,S.a);
+        const o=pan.querySelectorAll(':scope>.trv-r .stp'); const v={a:S.a,k:S.k.length,i:S.i}, lim={a:[1,9],k:[0,6],i:[0,S.a]};
+        o.forEach(g=>{ const k=g.dataset.k; g.querySelector('output').textContent=v[k]; g.querySelector('.mi').disabled=v[k]<=lim[k][0]; g.querySelector('.pl').disabled=v[k]>=lim[k][1]; });
+        kidsBox.innerHTML=S.k.map((n,j)=>`<div class="trv-r"><div><strong>Ребёнок ${j+1}</strong></div><div class="stp" data-c="${j}"><button type="button" class="mi" aria-label="Младше" ${n<=2?'disabled':''}></button><output>${n} ${pl(n,'год','года','лет')}</output><button type="button" class="pl" aria-label="Старше" ${n>=17?'disabled':''}></button></div></div>`).join('');
+        out.value=text(); btn.firstElementChild.textContent=out.value; };
+      pan.addEventListener('click',e=>{ const b=e.target.closest('.stp button'); if(!b) return; const g=b.closest('.stp'), d=b.classList.contains('pl')?1:-1;
+        if(g.dataset.c!==undefined){ const j=+g.dataset.c; S.k[j]=Math.min(Math.max(S.k[j]+d,2),17); }
+        else if(g.dataset.k==='a') S.a=Math.min(Math.max(S.a+d,1),9);
+        else if(g.dataset.k==='k'){ if(d>0&&S.k.length<6) S.k.push(7); else if(d<0) S.k.pop(); }
+        else S.i=Math.min(Math.max(S.i+d,0),S.a);
+        draw(); });
+      const shut=()=>{ pan.hidden=true; btn.setAttribute('aria-expanded','false'); };
+      btn.addEventListener('click',()=>{ pan.hidden=!pan.hidden; btn.setAttribute('aria-expanded',String(!pan.hidden)); });
+      $('trvOk').addEventListener('click',()=>{ shut(); btn.focus(); });
+      document.addEventListener('mousedown',e=>{ if(!pan.hidden&&!pan.contains(e.target)&&!btn.contains(e.target)) shut(); });
+      pan.addEventListener('keydown',e=>{ if(e.key==='Escape'){ shut(); btn.focus(); } });
+      draw();
+    })();
+    let me=null;
     const nm=form.elements.name;
     /* logged-in client: fill name, contact, citizenship and departure from the profile */
-    window.tlx&&tlx.me().then(u=>{ if(!u) return; const E=form.elements;
+    window.tlx&&tlx.me().then(u=>{ if(!u) return; me=u; const E=form.elements;
       [['name',u.name==='Путешественник'?'':u.name],['contact',u.login],['citizenship',u.citizenship],['depart',u.depart]].forEach(([k,v])=>{ if(v&&E[k]&&!E[k].value) E[k].value=v; });
       if(E.via&&u.via) E.via.value=u.via; }).catch(()=>{});
     form.addEventListener('submit',async e=>{ e.preventDefault();
@@ -1326,10 +1425,12 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';   /* the 
       const chk=[[nm,!nm.value.trim()],[contact,!re.test(v)],[F.citizenship,!val('citizenship')],[F.depart,!val('depart')],[F.travelers,!/\d/.test(val('travelers'))],[rb,!stops.length],[dBtn,!(from&&to)]];
       let first=null; chk.forEach(([el,bad])=>{ el.classList.toggle('bad',bad); if(bad&&!first) first=el; });
       if(first){ (first===rb?rin:first).focus({preventScroll:true}); return; }
-      $('doneTxt').textContent=`Пришлём маршрут ${via()==='mail'?'на почту':'в Telegram'}: ${v}. Заявка и её статус будут в личном кабинете.`;
       /* order saved through tlx-api (demo = this browser, real = Worker); the thank-you screen shows only after the server accepted it */
+      const wishes=[val('budget')&&'Бюджет: '+val('budget'),val('wishes')&&'Пожелания: '+val('wishes')].filter(Boolean).join('. ');
       const sb=form.querySelector('[type=submit]'), er=$('ofErr'); er.hidden=true; sb.disabled=true;
-      try{ await tlx.createOrder({stops:[...stops],contact:v,plan:F.plan.value,from:+from,to:+to,citizenship:val('citizenship'),depart:val('depart'),travelers:val('travelers'),wishes:val('wishes')}); form.classList.add('sent'); }
+      try{ const r=await tlx.createOrder({stops:[...stops],contact:v,plan:F.plan.value,from:+from,to:+to,citizenship:val('citizenship'),depart:val('depart'),travelers:val('travelers'),wishes});
+        $('doneTxt').textContent=(r&&r.id?`Номер заявки: ${r.id}. `:'')+`Мы свяжемся с вами ${via()==='mail'?'по почте':'в Telegram'} (${v}) и подскажем, как оплатить. Маршрут будет готов до 3 часов после оплаты.`+(me?' Статус заявки виден в личном кабинете.':'');
+        $('doneLink').hidden=!me; form.classList.add('sent'); }
       catch(x){ er.textContent=(x&&x.message?x.message:'Не удалось отправить')+'. Заявка не ушла, попробуйте ещё раз.'; er.hidden=false; }
       finally{ sb.disabled=false; } });
     form.addEventListener('input',e=>e.target.classList.remove('bad'));
@@ -1365,6 +1466,17 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';   /* the 
   if(document.fonts) document.fonts.ready.then(meas); meas();
 })();
 
+/* ---------- arriving with #block: land on it exactly as the nav click would (pinned blocks scroll to their full view) ---------- */
+(function(){
+  const id=location.hash.slice(1); if(id.length<1) return;
+  let n=0, stop=false; ['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>{stop=true;},{passive:true,once:true}));
+  const go=()=>requestAnimationFrame(()=>{ if(stop||n++>2) return;
+    const el=document.getElementById(id), y=window.tlxPinGo?tlxPinGo(id):null, to=y!=null?y:el?el.getBoundingClientRect().top+scrollY:null;
+    if(to==null) return; const L=window.tlxLenis; L&&L.scrollTo?L.scrollTo(to,{immediate:true,force:true}):scrollTo(0,to); });
+  document.readyState==='complete'?go():addEventListener('load',go);
+  document.fonts&&document.fonts.ready.then(go);
+})();
+
 /* ---------- footer: rows blur-rise with the scroll; done when the page bottom is reached. Links reuse the nav pill clicks ---------- */
 (function(){
   const ft=document.getElementById('foot'); if(!ft) return;
@@ -1392,10 +1504,18 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';   /* the 
     window.tlxIntroOut=true;dispatchEvent(new Event('tlx-intro-out'));
     setTimeout(ready,7000);                                   /* fallback if WebGL is missing */
     setTimeout(()=>intro.style.display='none',1700);};
-  const skip=()=>{window.tlxIntroSkip=true;dispatchEvent(new Event('tlx-intro-skip'));out();ready();};
+  const direct=document.documentElement.classList.contains('noIntro');
+  const toTop=()=>{const L=window.tlxLenis; L&&L.scrollTo?L.scrollTo(0,{immediate:true,force:true}):scrollTo(0,0);};
+  const skip=()=>{ if(!direct) toTop();                      /* skipping always lands on the first screen */
+    window.tlxIntroSkip=true;dispatchEvent(new Event('tlx-intro-skip'));out();ready();};
   intro.addEventListener('click',skip);
+  /* the page under the intro must not scroll: a wheel turn or swipe used to move it, and the skip then landed far down */
+  const hold=e=>{ if(!intro.classList.contains('out')){ e.preventDefault(); e.stopPropagation(); } };
+  intro.addEventListener('wheel',hold,{passive:false}); intro.addEventListener('touchmove',hold,{passive:false});
   /* only deliberate keys skip: screenshot shortcuts and other keys must not */
-  addEventListener('keydown',e=>{if(['Escape','Enter',' '].includes(e.key)&&!intro.classList.contains('out'))skip();});
+  addEventListener('keydown',e=>{ if(intro.classList.contains('out')) return;
+    if(['Escape','Enter',' '].includes(e.key)) skip();
+    else if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)) e.preventDefault(); });
   const w=document.getElementById('iword');
   'TRAVELUX'.split('').forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.transitionDelay=(i*.085)+'s';w.appendChild(s);});
   const trail=document.getElementById('trail'), len=trail.getTotalLength();
@@ -1407,6 +1527,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';   /* the 
     word:()=>{setTimeout(()=>intro.classList.add('w'),200);},
     out
   };
+  if(direct) skip();
   /* 2D fallback when the 3D intro cannot start */
   setTimeout(()=>{ if(window.tlxIntro3D||window.tlxIntroSkip) return;
     intro.classList.add('l'); let st=null;
