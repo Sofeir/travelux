@@ -55,6 +55,10 @@ input.in{width:100%;padding:16px 20px;border-radius:999px;background:rgba(0,0,0,
 input.in:focus{outline:0;border-color:var(--acc)}
 .err{color:var(--bad);font-size:14px;min-height:20px;margin:2px 0 12px;padding-left:4px}
 .auth .btn{width:100%}
+.ok{display:flex;align-items:center;gap:11px;margin-bottom:14px;font-size:14px;line-height:1.4;color:var(--mist);cursor:pointer}
+.ok a,.hint a{text-decoration:underline;text-underline-offset:3px}.ok a:hover,.hint a:hover{color:var(--ink)}
+.ok input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid var(--mist);border-radius:7px;background:none;cursor:pointer}
+.ok input:checked{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.5 11.5l3.8 3.8 7.4-8' fill='none' stroke='%23032019' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;border-color:var(--acc)}
 .hint{color:var(--mist);font-size:13px;line-height:1.5;margin-top:18px;text-align:center}
 .demo{margin-top:18px;padding:12px 16px;border-radius:16px;background:rgba(31,217,166,.08);color:var(--mist);font-size:13px;line-height:1.5}
 
@@ -127,10 +131,12 @@ input.in:focus{outline:0;border-color:var(--acc)}
         <label class="f" id="fName" hidden><span>Как к вам обращаться</span><input class="in" name="name" autocomplete="name"></label>
         <label class="f"><span>Telegram или почта</span><input class="in" name="login" autocomplete="username" placeholder="@username или name@mail.ru"></label>
         <label class="f"><span>Пароль</span><input class="in" name="pass" type="password" autocomplete="current-password"></label>
+        <label class="ok" id="fOk" hidden><input type="checkbox" name="consent"><span>Даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>
         <p class="err" id="aErr" role="alert"></p>
         <button class="btn" type="submit" id="aBtn">Войти</button>
       </form>
       <p class="hint" id="aHint">Забыли пароль? Скоро: код придёт в Telegram или на почту, которые вы привязали.</p>
+      <p class="hint"><a href="privacy.html" target="_blank" rel="noopener">Политика обработки данных</a></p>
       <p class="demo" id="demoNote" hidden>Тестовый режим: данные хранятся только в этом браузере. При регистрации появятся три примера заказов.</p>
     </div>
   </section>
@@ -191,7 +197,7 @@ input.in:focus{outline:0;border-color:var(--acc)}
   const f = $('aForm');
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
     mode = b.dataset.m; document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-    $('fName').hidden = mode !== 'reg'; $('aBtn').textContent = mode === 'reg' ? 'Создать кабинет' : 'Войти'; $('aHint').hidden = mode === 'reg'; $('aErr').textContent = '';
+    $('fName').hidden = $('fOk').hidden = mode !== 'reg'; $('aBtn').textContent = mode === 'reg' ? 'Создать кабинет' : 'Войти'; $('aHint').hidden = mode === 'reg'; $('aErr').textContent = '';
     f.pass.autocomplete = mode === 'reg' ? 'new-password' : 'current-password';
   });
   f.onsubmit = async e => {
@@ -199,6 +205,7 @@ input.in:focus{outline:0;border-color:var(--acc)}
     try {
       const v = { name: f.name.value, login: f.login.value.trim(), pass: f.pass.value, via: /@.+\./.test(f.login.value) ? 'mail' : 'tg' };
       if (!v.login || !v.pass) throw new Error('Заполните логин и пароль');
+      if (mode === 'reg' && !(v.consent = f.consent.checked)) throw new Error('Отметьте согласие на обработку данных');
       user = await (mode === 'reg' ? tlx.register(v) : tlx.login(v)); f.reset(); await home();
     } catch (x) { err.textContent = x.message; } finally { $('aBtn').disabled = false; }
   };
@@ -251,10 +258,19 @@ input.in:focus{outline:0;border-color:var(--acc)}
     const w = window.open('', '_blank');   // opened before the await, so popup blockers allow it
     try {
       let html = await tlx.route($('det').dataset.id);
+      // ticks and the chosen flights of this order, so both the page and the PDF open with them
+      const id = $('det').dataset.id, kept = localStorage.getItem('tlx-route-' + id);
+      if (kept) html = html.replace('<head>', () => '<head><script>window.TLX_STATE=' + kept.replace(/</g, '\\u003c') + '<\/script>');
       if (b.dataset.route === 'pdf') html = html.replace('</body>', '<script>addEventListener("load",()=>setTimeout(print,400))<\/script></body>');
       if (!w) throw new Error('Разрешите всплывающие окна для этого сайта и нажмите ещё раз');
       w.opener = null;
-      w.document.write('<!doctype html><meta charset="utf-8"><title>Маршрут — Travelux</title><style>html,body,iframe{margin:0;width:100%;height:100%;border:0;display:block;background:#051A15}</style><iframe sandbox="allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>');
+      w.document.write('<!doctype html><meta charset="utf-8"><title>Маршрут — Travelux</title><style>html,body,iframe{margin:0;width:100%;height:100%;border:0;display:block;background:#051A15}</style><iframe sandbox="allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>'
+        + `<script>addEventListener('message', e => {
+          const m = e.data || {};
+          if (e.source !== document.querySelector('iframe').contentWindow) return;
+          if (m.tlx === 'save') { const s = JSON.stringify(m.state) || ''; if (s && s.length < 5000) localStorage.setItem(${JSON.stringify('tlx-route-' + id).replace(/</g, '\\u003c')}, s); }
+          if (m.tlx === 'back') { close(); setTimeout(() => { location.href = ${JSON.stringify(location.href.split('#')[0])}; }, 200); }
+        })<\/script>`);
       w.document.close();
       w.document.querySelector('iframe').srcdoc = html;
     } catch (x) { if (w) w.close(); alert(x.message); }

@@ -280,9 +280,9 @@ body:not(.ready) .nav{opacity:0;pointer-events:none}
 
 /* ---------- block 4: plans ---------- */
 .plans-in{width:min(1600px,calc(100% - 2*clamp(16px,3.5vw,64px)));margin:0 auto}
-.plans-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px 72px;align-items:end;margin-bottom:clamp(28px,5vh,60px)}
-.plans-head .eyebrow{margin-bottom:22px}
-.plans-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,76px);line-height:1.02;letter-spacing:-.015em}
+.plans-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px 72px;align-items:end;margin-bottom:clamp(22px,3.4vh,40px)}
+.plans-head .eyebrow{margin-bottom:14px}
+.plans-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,3.9vw,66px);line-height:1.02;letter-spacing:-.015em}
 .plans-head>p{font-size:clamp(16px,1.25vw,19px);line-height:1.65;color:#B9D8CD;max-width:30em}
 .plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,22px)}
 .plan{display:flex;flex-direction:column;padding:clamp(28px,2.4vw,38px);border-radius:30px;
@@ -293,12 +293,12 @@ body:not(.ready) .nav{opacity:0;pointer-events:none}
 .plan-tag{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mist);border:1px solid rgba(230,251,246,.14)}
 .best .plan-tag{color:#2C5A4E;border-color:rgba(3,32,25,.16)}
 .best .plan-tag.hot{background:var(--acc-ink);color:var(--ink);border-color:transparent}
-.plan-price{margin-top:30px;display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:clamp(50px,4.4vw,70px);line-height:1;letter-spacing:-.01em}
+.plan-price{margin-top:20px;display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:clamp(50px,4.4vw,70px);line-height:1;letter-spacing:-.01em}
 .plan-price span{font-size:.42em;color:var(--mist)}
 .best .plan-price span{color:#2C5A4E}
 .plan-note{margin-top:10px;font-size:14px;color:var(--mist)}
 .best .plan-note{color:#2C5A4E}
-.plan ul{list-style:none;flex:1;display:grid;align-content:start;gap:13px;margin:28px 0 34px;padding-top:26px;border-top:1px solid rgba(230,251,246,.1)}
+.plan ul{list-style:none;flex:1;display:grid;align-content:start;gap:13px;margin:22px 0 26px;padding-top:22px;border-top:1px solid rgba(230,251,246,.1)}
 .best ul{border-top-color:rgba(3,32,25,.12)}
 .plan li{position:relative;padding-left:22px;font-size:15px;line-height:1.45;color:#CFE7DE}
 .plan li.hl{color:var(--acc)}
@@ -310,7 +310,7 @@ body:not(.ready) .nav{opacity:0;pointer-events:none}
 .plan .btn.ol:hover{box-shadow:inset 0 0 0 1px rgba(230,251,246,.5)}
 .best .btn{background:var(--acc-ink);color:var(--ink);box-shadow:none}
 .best .btn:hover{box-shadow:0 14px 28px -14px rgba(3,32,25,.6)}
-.plans-foot{margin-top:28px;text-align:center;font-size:14px;line-height:1.6;color:var(--mist)}
+.plans-foot{text-wrap:balance;margin-top:20px;text-align:center;font-size:14px;line-height:1.6;color:var(--mist)}
 .plan-dots{display:none}
 @media (max-height:820px) and (min-width:981px){
   .plans-head h2{font-size:clamp(36px,4vw,60px)}
@@ -474,12 +474,18 @@ body:not(.ready) .nav{opacity:0;pointer-events:none}
 .foot-nav a:hover{color:var(--ink)}
 .foot-nav a:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
 .foot-cta p{font-size:15px;line-height:1.6;color:var(--mist);margin-bottom:20px;max-width:30ch}
-.foot-bot{display:flex;justify-content:space-between;gap:16px;padding-top:22px;border-top:1px solid rgba(230,251,246,.1);font-size:13px;color:var(--mist)}
+.foot-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-top:22px;border-top:1px solid rgba(230,251,246,.1);font-size:13px;color:var(--mist)}
 .foot-bot a{color:var(--mist);transition:color .3s}
 .foot-bot a:hover{color:var(--ink)}
 .foot .brand span{display:inline}
 .order-form .btn{justify-content:center;border:0;font-family:inherit;cursor:pointer}
-.of-note{font-size:13px;line-height:1.55;color:var(--mist);text-align:center}
+.of-ok{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;font-size:14px;line-height:1.4;color:var(--mist)}
+.of-ok label{display:flex;align-items:center;gap:11px;cursor:pointer}
+.of-ok a{color:inherit;text-decoration:underline;text-underline-offset:3px}.of-ok a:hover{color:var(--ink)}
+.of-ok input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid var(--mist);border-radius:7px;background:none;cursor:pointer}
+.of-ok input:checked{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.5 11.5l3.8 3.8 7.4-8' fill='none' stroke='%23032019' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;border-color:var(--acc)}
+.of-ok input:focus-visible,.of-ok a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.of-ok input.bad{border-color:#E8998D;box-shadow:0 0 0 3px rgba(232,153,141,.25)}
 .of-t .opt{font-style:normal;font-weight:400;color:rgba(159,199,186,.6)}
 .of-row{position:relative}.of-row:focus-within{z-index:7}.of-f{position:relative}.of-wide{grid-column:1/-1}
 /* autocomplete list and the "who travels" sheet: solid panels like the calendar, no blur */
@@ -554,7 +560,7 @@ body:not(.ready) .nav{opacity:0;pointer-events:none}
   .cm+.cm{display:none}
   .d{height:40px}
   .d span{width:36px;height:36px}
-  .of-note{font-size:12px}
+  .of-ok{font-size:13px}
   .foot-top{grid-template-columns:1fr;gap:32px}
   .foot-in{gap:32px}
   .foot-cta p{max-width:none}
@@ -945,9 +951,9 @@ html.lenis,html.lenis body{height:auto}
         <label class="of-f"><span class="of-t">Бюджет <i class="opt">по желанию</i></span><input name="budget" maxlength="80" autocomplete="off" placeholder="Бюджет на всех, например 200 000 ₽"></label>
         <label class="of-f of-wide"><span class="of-t">Что хотите увидеть и попробовать <i class="opt">по желанию</i></span><input name="wishes" maxlength="190" autocomplete="off" placeholder="Например: музеи, местная еда, без ранних подъёмов"></label>
       </div>
+      <div class="of-ok r"><label><input type="checkbox" name="consent"><span>Даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label><a href="privacy.html" target="_blank" rel="noopener">Политика обработки данных</a></div>
       <button class="btn r" type="submit">Отправить заявку</button>
       <p class="of-err" id="ofErr" role="alert" hidden></p>
-      <p class="of-note r">Отправляя заявку, вы соглашаетесь на обработку данных.</p>
       <div class="cal" id="cal" role="dialog" aria-label="Даты поездки" tabindex="-1">
         <div class="cal-top"><h3>Даты поездки</h3>
           <div class="cal-nav"><button type="button" id="calPrev" aria-label="Назад"></button><button type="button" id="calNext" aria-label="Вперёд"></button></div></div>
@@ -980,7 +986,7 @@ html.lenis,html.lenis body{height:auto}
         <a class="btn" href="#order">Собрать маршрут</a>
       </div>
     </div>
-    <div class="foot-bot fr"><span>© 2026 Travelux</span><a href="#" id="toTop">Наверх</a></div>
+    <div class="foot-bot fr"><span>© 2026 Travelux</span><a href="privacy.html">Политика обработки данных</a><a href="consent.html">Согласие на обработку</a><a href="#" id="toTop">Наверх</a></div>
   </div>
 </footer>
 <div id="geo" aria-hidden="true"></div>
@@ -1226,7 +1232,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';   /* the 
 /* ---------- pinned blocks (4 plans, 5 questions; every later block goes through pin() too) ----------
    The stage (.pin-stick) sticks while the block is H*(1+hold) tall. Timeline s = 0 when the block top meets the
    screen bottom, 1 when it pins, 1+hold when it lets go. Item: v = sm((s-a)/(b-a)) drives opacity, rise, blur, scale.
-   Content taller than the screen: class .free, plain flow, each item then runs on its own top.
+   Content much taller than the screen: class .free, plain flow, each item then runs on its own top.
    Heights and tops are read on resize only; scroll does arithmetic only. Cards get no filter. */
 (function(){
   const sm=x=>{x=Math.min(Math.max(x,0),1);return x*x*(3-2*x);};
@@ -1246,9 +1252,10 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';   /* the 
     let track=false, cw=0, lp=-1, dot=0;
     const P=pin(ps,{
       head:[...ps.querySelectorAll('.plans-head .r')], foot:ps.querySelector('.plans-foot'),
-      lay(ph){ this.hi.forEach((it,j)=>T(it,.25+j*.08,.75+j*.08));
-        this.ci.forEach((c,i)=>{const o=ph?0:i*.15; T(c.it,.5+o,1+o); c.rows.forEach((it,j)=>T(it,.6+o+j*.03,.95+o+j*.03));});
-        T(this.fi,ph?1:1.35,ph?1.3:1.65); this.hold=ph?1.9:1.2; this.go=ph?1.1:1.65; },
+      /* everything is in place by the moment the block pins (s = 1), the hold is for reading */
+      lay(ph){ this.hi.forEach((it,j)=>T(it,.15+j*.06,.55+j*.06));
+        this.ci.forEach((c,i)=>{const o=ph?0:i*.05; T(c.it,.3+o,.72+o); c.rows.forEach((it,j)=>T(it,.4+o+j*.015,.7+o+j*.015));});
+        T(this.fi,.72,1); this.hold=ph?1.9:.9; this.go=ph?1.1:1.15; },
       reset(){ grid.style.translate=''; lp=-1; },
       after(ph){ track=ph&&!this.free; cw=cards[1].offsetLeft-cards[0].offsetLeft; },
       tick(s){ if(!track) return; const q=Math.round((sm((s-1.25)/.5)+sm((s-1.95)/.5))*1000)/1000; if(q===lp) return; lp=q;
@@ -1422,13 +1429,13 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';   /* the 
       if(rin.value.trim()) addStop(rin.value);
       const v=contact.value.trim(), re=via()==='mail'?/^\S+@\S+\.\S+$/:/^((@|https?:\/\/t\.me\/)[A-Za-z][A-Za-z0-9_]{4,31}|\+?\d[\d\s()-]{8,})$/;
       const F=form.elements, val=n=>F[n].value.trim();
-      const chk=[[nm,!nm.value.trim()],[contact,!re.test(v)],[F.citizenship,!val('citizenship')],[F.depart,!val('depart')],[F.travelers,!/\d/.test(val('travelers'))],[rb,!stops.length],[dBtn,!(from&&to)]];
+      const chk=[[nm,!nm.value.trim()],[contact,!re.test(v)],[F.citizenship,!val('citizenship')],[F.depart,!val('depart')],[F.travelers,!/\d/.test(val('travelers'))],[rb,!stops.length],[dBtn,!(from&&to)],[F.consent,!F.consent.checked]];
       let first=null; chk.forEach(([el,bad])=>{ el.classList.toggle('bad',bad); if(bad&&!first) first=el; });
       if(first){ (first===rb?rin:first).focus({preventScroll:true}); return; }
       /* order saved through tlx-api (demo = this browser, real = Worker); the thank-you screen shows only after the server accepted it */
       const wishes=[val('budget')&&'Бюджет: '+val('budget'),val('wishes')&&'Пожелания: '+val('wishes')].filter(Boolean).join('. ');
       const sb=form.querySelector('[type=submit]'), er=$('ofErr'); er.hidden=true; sb.disabled=true;
-      try{ const r=await tlx.createOrder({stops:[...stops],contact:v,plan:F.plan.value,from:+from,to:+to,citizenship:val('citizenship'),depart:val('depart'),travelers:val('travelers'),wishes});
+      try{ const r=await tlx.createOrder({stops:[...stops],contact:v,plan:F.plan.value,from:+from,to:+to,citizenship:val('citizenship'),depart:val('depart'),travelers:val('travelers'),wishes,consent:true});
         $('doneTxt').textContent=(r&&r.id?`Номер заявки: ${r.id}. `:'')+`Мы свяжемся с вами ${via()==='mail'?'по почте':'в Telegram'} (${v}) и подскажем, как оплатить. Маршрут будет готов до 3 часов после оплаты.`+(me?' Статус заявки виден в личном кабинете.':'');
         $('doneLink').hidden=!me; form.classList.add('sent'); }
       catch(x){ er.textContent=(x&&x.message?x.message:'Не удалось отправить')+'. Заявка не ушла, попробуйте ещё раз.'; er.hidden=false; }
@@ -1454,9 +1461,11 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';   /* the 
     for(const p of pins){ p.lay(ph); p.reset&&p.reset();
       p.items.forEach(it=>{it.el.style.translate='';it.el.style.scale='';it.k=-1;});
       p.sec.classList.remove('free'); p.sec.style.height='';
-      const cs=getComputedStyle(p.stick);
-      const need=p.stick.firstElementChild.offsetHeight+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+(p.slack?p.slack():0);
-      p.free=need>H; p.sec.classList.toggle('free',p.free);
+      const cs=getComputedStyle(p.stick), box=p.stick.firstElementChild; box.style.zoom='';
+      /* content a little taller than the screen shrinks to fit; past 16% it would be hard to read, so plain flow */
+      const z=(H-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/(box.offsetHeight+(p.slack?p.slack():0));
+      p.free=z<.84; p.sec.classList.toggle('free',p.free);
+      if(!p.free&&z<1) box.style.zoom=Math.floor(z*1000)/1000;
       if(!p.free) p.sec.style.height=Math.round(H*(1+p.hold))+'px'; }
     for(const p of pins){ p.top=p.sec.getBoundingClientRect().top+scrollY;
       p.items.forEach(it=>{it.t=it.el.getBoundingClientRect().top+scrollY;}); p.after&&p.after(ph); }

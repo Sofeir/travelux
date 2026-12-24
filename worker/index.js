@@ -46,9 +46,10 @@ export default {
         const login = String(body.login || '').trim(), k = norm(login), pass = String(body.pass || '');
         if (!k || k.length > 100) return fail('Укажите Telegram или почту');
         if (pass.length < 6 || pass.length > 200) return fail('Пароль: минимум 6 символов');
+        if (body.consent !== true) return fail('Отметьте согласие на обработку данных');
         if (await env.DB.prepare('SELECT 1 FROM users WHERE login_key=?').bind(k).first()) return fail('Этот логин уже занят', 409);
         const salt = rnd(16), u = { name: String(body.name || '').trim().slice(0, 60) || 'Путешественник', login, via: /@.+\./.test(login) ? 'mail' : 'tg' };
-        const r = await env.DB.prepare('INSERT INTO users(login_key,login,name,via,salt,hash,created) VALUES(?,?,?,?,?,?,?)').bind(k, login, u.name, u.via, salt, await hash(pass, salt), Date.now()).run();
+        const r = await env.DB.prepare('INSERT INTO users(login_key,login,name,via,salt,hash,created,consent) VALUES(?,?,?,?,?,?,?,?)').bind(k, login, u.name, u.via, salt, await hash(pass, salt), Date.now(), Date.now()).run();
         return open(env, { ...u, id: r.meta.last_row_id });
       }
       if (path === '/api/login') {
@@ -84,9 +85,10 @@ export default {
         const contact = norm(body.contact), t = (v, n) => String(v || '').trim().slice(0, n);
         const citizenship = t(body.citizenship, 60), depart = t(body.depart, 60), travelers = t(body.travelers, 120), wishes = t(body.wishes, 300);
         if (!stops.length || !contact || contact.length > 100 || !citizenship || !depart || !travelers || !PLANS[body.plan] || !(body.from > 0) || !(body.to >= body.from)) return fail('Заполните все поля заявки');
+        if (body.consent !== true) return fail('Отметьте согласие на обработку данных');
         const u = await session(req, env), now = Date.now(), hist = JSON.stringify([{ s: 'new', t: now }]);
-        const r = await env.DB.prepare('INSERT INTO orders(user_id,contact,stops,d_from,d_to,plan,price,status,history,created,citizenship,depart,travelers,wishes) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-          .bind(u ? u.id : null, contact, JSON.stringify(stops), body.from, body.to, body.plan, PLANS[body.plan], 'new', hist, now, citizenship, depart, travelers, wishes || null).run();
+        const r = await env.DB.prepare('INSERT INTO orders(user_id,contact,stops,d_from,d_to,plan,price,status,history,created,citizenship,depart,travelers,wishes,consent) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+          .bind(u ? u.id : null, contact, JSON.stringify(stops), body.from, body.to, body.plan, PLANS[body.plan], 'new', hist, now, citizenship, depart, travelers, wishes || null, now).run();
         const o = { id: 'TX-' + (1000 + r.meta.last_row_id), stops, plan: body.plan, price: PLANS[body.plan], contact, citizenship, depart, travelers, wishes };
         ctx.waitUntil(notify(env, o));
         return json({ id: o.id });

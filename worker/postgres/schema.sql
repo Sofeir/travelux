@@ -8,14 +8,14 @@
 CREATE TABLE IF NOT EXISTS users(
   id BIGSERIAL PRIMARY KEY, login_key TEXT UNIQUE NOT NULL, login TEXT NOT NULL, name TEXT NOT NULL,
   via TEXT NOT NULL CHECK (via IN ('tg','mail')), salt TEXT NOT NULL, hash TEXT NOT NULL, created BIGINT NOT NULL,
-  citizenship TEXT, depart TEXT);
+  citizenship TEXT, depart TEXT, consent BIGINT);
 CREATE TABLE IF NOT EXISTS sessions(
   token TEXT PRIMARY KEY, user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE, created BIGINT NOT NULL);
 CREATE TABLE IF NOT EXISTS orders(
   n BIGSERIAL PRIMARY KEY, user_id BIGINT REFERENCES users(id) ON DELETE SET NULL, contact TEXT NOT NULL,
   stops JSONB NOT NULL, d_from BIGINT NOT NULL, d_to BIGINT NOT NULL, plan TEXT NOT NULL, price INTEGER NOT NULL,
   status TEXT NOT NULL CHECK (status IN ('new','paid','work','done','cancel')), history JSONB NOT NULL,
-  link TEXT, pdf TEXT, created BIGINT NOT NULL, citizenship TEXT, depart TEXT, travelers TEXT, wishes TEXT);
+  link TEXT, pdf TEXT, created BIGINT NOT NULL, citizenship TEXT, depart TEXT, travelers TEXT, wishes TEXT, consent BIGINT);
 CREATE TABLE IF NOT EXISTS routes(n BIGINT PRIMARY KEY REFERENCES orders(n) ON DELETE CASCADE, html TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS orders_user ON orders(user_id);
 CREATE INDEX IF NOT EXISTS orders_contact ON orders(contact);
